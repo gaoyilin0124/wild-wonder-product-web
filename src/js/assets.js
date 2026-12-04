@@ -18,29 +18,19 @@ function imageUrl(folder, file, width) {
 
 const screenUrl = (file, width) => imageUrl('screens', file, width);
 
-/** @param {string} file */
-export function getScreen(file) {
+/**
+ * A screen inside a phone frame, with srcset and lazy loading.
+ * @param {string} file   base name from `screens` in walkthrough.js
+ * @param {{ width?: number }} [opts]  width = rendered CSS width (px) → sizes hint
+ */
+export function phone(file, { width = 280 } = {}) {
   const s = screenByFile[file];
   if (!s) throw new Error(`unknown screen "${file}" (not in walkthrough.js screens)`);
-  return s;
-}
-
-/**
- * <img> for a screen with srcset.
- * @param {string} file
- * @param {{ width?: number, eager?: boolean, decorative?: boolean }} [opts]
- *   width = rendered CSS width (px) → sizes hint
- */
-function screenImg(file, opts = {}) {
-  const s = getScreen(file);
-  const { width = 280, eager = false, decorative = false } = opts;
-  const alt = decorative ? '' : s.alt;
-  return `<img src="${screenUrl(file, 360)}" srcset="${screenUrl(file, 360)} 360w, ${screenUrl(file, 720)} 720w" sizes="${width}px" width="402" height="874" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
-}
-
-/** Screen inside a phone frame. */
-export function phone(file, opts = {}) {
-  return `<div class="phone"><div class="phone__screen">${screenImg(file, opts)}</div></div>`;
+  const small = screenUrl(file, 360);
+  const large = screenUrl(file, 720);
+  return `<div class="phone"><div class="phone__screen">
+    <img src="${small}" srcset="${small} 360w, ${large} 720w" sizes="${width}px" width="402" height="874" alt="${esc(s.alt)}" loading="lazy" decoding="async">
+  </div></div>`;
 }
 
 /**

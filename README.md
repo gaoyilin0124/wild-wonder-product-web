@@ -22,7 +22,7 @@ index.html            landing page
 process/index.html    design process
 team/index.html       team
 src/css/              tokens, base, layout, components
-src/js/               page renderers + behaviour (header, gallery lightbox)
+src/js/               page renderers + header behaviour
 src/content/*.js      all site copy and data — edit content here, not in the renderers
 assets/               fonts, logo, app screens and deck slides (webp), favicon
 public/               copied as-is: robots.txt, social share image

@@ -68,10 +68,7 @@ const renderFeatures = () =>
           <span class="feature__num">FEATURE ${String(i + 1).padStart(2, '0')}</span>
           <h3>${esc(f.title)}</h3>
           <p>${esc(f.text)}</p>
-          <figure class="microcopy">
-            <blockquote><p>${esc(f.microcopy)}</p></blockquote>
-            <figcaption>In-app microcopy</figcaption>
-          </figure>
+          <blockquote class="microcopy"><p>${esc(f.microcopy)}</p></blockquote>
         </div>
       </li>`,
     )

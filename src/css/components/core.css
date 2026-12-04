@@ -104,11 +104,6 @@
   --btn-fg: var(--green-900);
 }
 
-.btn svg {
-  width: 1.1em;
-  height: 1.1em;
-}
-
 /* ---------- chips ---------- */
 .chip {
   display: inline-flex;

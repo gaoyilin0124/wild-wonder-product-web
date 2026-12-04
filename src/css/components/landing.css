@@ -49,24 +49,6 @@
   margin-top: var(--s-6);
 }
 
-.hero__pillars {
-  margin-top: var(--s-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  list-style: none;
-  padding: 0;
-}
-
-.hero__pillars li {
-  padding: 0.2rem 0.8rem;
-  border-radius: var(--r-pill);
-  border: 1.5px solid var(--green-700);
-  color: var(--green-900);
-  font-weight: 600;
-  font-size: 0.9375rem;
-}
-
 .hero__visual {
   position: relative;
   display: flex;
@@ -396,14 +378,6 @@
   background: var(--white);
   font-size: var(--fs-body);
   color: var(--navy);
-}
-
-.microcopy figcaption {
-  margin-top: var(--s-1);
-  font-size: 0.8125rem;
-  color: var(--grey-600);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* Screens in "How it works" and "Features": thin dark outline, no shadow. */

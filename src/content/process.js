@@ -1,17 +1,24 @@
-// Process page content. Everything here comes from our four Figma decks
+// Process page content, told week by week. Material comes from our four Figma decks
 // (1 Research · 2 Prototyping · 3 WildWonder · 4 Testing and Refining).
 
-// Deck 1 research findings, in deck order (the landing page groups the same six by goal).
-export const researchFindings = [
-  'Hikers may not know the correct safety distance.',
-  'Unclear photos make animal identification difficult.',
-  'Limited internet access can prevent users from receiving guidance.',
-  'Current wildlife platforms often provide passive experiences.',
-  'Users are unsure whether their observations are accurate.',
-  'Users cannot clearly see how their data supports research.',
+// One intro paragraph per week (keyed by the week's section id in process/index.html).
+export const weekLeads = {
+  research: 'Through our research, we have investigated how people engage with open science through everyday activities, such as observing birds, plants and the Northern Lights. Our research has led us to focus on wildlife, whilst hikers may wish to know what animals they have spotted, they also need to know how to respond and record their observations without disturbing the animals.',
+  wireframes: 'We turned the research into two potential users, Zoey and Fiona, mapped Zoey’s encounter from start to finish, and sketched black-and-white wireframes of how each of them would record wildlife.',
+  flows: 'We refined the user flows into three paths — Beginner, Advanced and Reviewer — designed a safe way out at every risky step, and chose a first theme: colour palette, fonts and key components.',
+  mockup: 'We confirmed our visual style, then built the high-fidelity mockup in Figma and wired the key path into a clickable prototype.',
+  testing: 'We tested the prototype with three participants and changed the design based on what we saw and heard.',
+};
+
+// Week 1 problem summary (the team’s own wording).
+export const problems = [
+  'Walkers may not be aware of the correct safety distance',
+  'It is difficult for people to tell online whether the animals in the photographs are the correct species.',
+  'Current wildlife viewing platforms generally offer a passive experience and observation.',
+  'Ordinary hobbyists rarely have the opportunity to actively participate in open science or to keep abreast of developments regarding animal sightings.',
 ];
 
-// Deck 1, target users and goals.
+// Week 1 target users and goals (deck 1).
 export const targetUsers = [
   { group: 'Beginner & intermediate hikers',
     goals: ['Identify animals encountered outdoors', 'Clear species-specific safety guidance', 'Save observations through a simple process'] },
@@ -21,7 +28,7 @@ export const targetUsers = [
     goals: ['Consistent, verifiable field records', 'Review ID and data quality', 'Protect sensitive locations'] },
 ];
 
-// Deck 2 personas (final version).
+// Week 2 personas (Fiona became an approved reviewer in deck 2).
 export const personas = [
   { name: 'Zoey', meta: '24 · Richmond BC', tag: 'Beginner → intermediate day hiker, ~2 hikes/month',
     goals: ['Identify an unfamiliar animal', 'Know how to respond safely', 'Save the encounter and get expert feedback'],
@@ -33,7 +40,7 @@ export const personas = [
     scenario: 'Documents wildlife on hikes and reviews new users’ submissions; checks evidence, explains decisions, requests more info, then submits protected data to researchers.' },
 ];
 
-// Deck 2 problem statement.
+// Week 3 problem statement (deck 2).
 export const hmw = 'How might we help beginner hikers safely document wildlife encounters and learn through feedback from approved community reviewers, while protecting wildlife and supporting meaningful contributions to open science?';
 export const fourW = [
   { k: 'Who', v: 'Beginner hikers like Zoey, supported by approved reviewers like Fiona' },
@@ -42,7 +49,7 @@ export const fourW = [
   { k: 'Where', v: 'Trails and natural areas with offline support; review later at home' },
 ];
 
-// Deck 1 experience map.
+// Week 2 experience map (deck 1).
 export const journey = {
   rows: ['Doing', 'Thinking', 'Feeling', 'Pain point', 'Opportunity'],
   stages: [
@@ -62,7 +69,7 @@ export const journey = {
   ],
 };
 
-// Deck 1 core features and interaction framework.
+// Week 2 core features and interaction framework (deck 1).
 export const featureMatrix = {
   cols: ['Feature', 'Beginner', 'Contributor / Advanced'],
   rows: [
@@ -76,7 +83,7 @@ export const featureMatrix = {
   ],
 };
 
-// Beginner record flow in the final mockup, shown as a row of screens.
+// Week 4 beginner record flow in the final mockup, shown as a row of screens.
 export const wireflow = [
   { label: 'Home “Hi, Zoey”', screen: 'home' },
   { label: 'Keep your distance', screen: 'keep-distance' },
@@ -89,7 +96,7 @@ export const wireflow = [
   { label: 'Submitting → Receipt', screen: 'receipt' },
 ];
 
-// Deck 3 style guide (values rendered live from tokens.css custom properties).
+// Week 4 confirmed style guide (values rendered live from tokens.css custom properties).
 export const swatches = [
   { token: '--bg', name: 'Main background' },
   { token: '--green-100', name: 'Main button' },
@@ -114,7 +121,7 @@ export const voice = [
   'Submission does not guarantee scientific verification or research use.',
 ];
 
-// Deck 4 usability testing. Quotes are verbatim; participants stay anonymous.
+// Week 5 usability testing. Quotes are verbatim; participants stay anonymous.
 export const testing = {
   method: 'Methods used: think-aloud, direct observation of first taps, pauses, backtracking and requests for help, and a follow-up interview',
   workflows: [
@@ -180,14 +187,7 @@ export const iterations = [
     screen: 'review-decision' },
 ];
 
-// Page header facts. The brief paraphrases the IAT 334 final assignment.
-export const meta = [
-  { label: 'Domain', value: 'Wildlife observation & open science' },
-  { label: 'Project Type', value: 'Interface Design for a Mobile App' },
-  { label: 'Brief', value: 'Use user testing, critique and research to produce a finished UI for the key path, onboarding, error recovery and alternate flows — grounded in the audience’s needs.', small: true },
-];
-
-// Recovery and alternate paths built into the key path.
+// Week 3 recovery and alternate paths built into the key path.
 export const recoveryPaths = [
   'Safety before camera: “Keep your distance”, with Record Later always available',
   'Camera and location permissions can be declined',
@@ -199,82 +199,70 @@ export const recoveryPaths = [
   'A failed upload retries with the same draft',
 ];
 
-// Deck slides shown inside the process rows, grouped by row id.
+// Deck slides shown at the end of each week, keyed by the week's section id.
 //   file  base name in assets/process/ (<file>-480.webp + <file>-960.webp)
 //   node  Figma node ID of the slide on the decks page
 export const evidence = {
-  research: [
-    { file: 'deck1-product-overview', node: '376:848',
-      caption: 'Deck 1 — the first concept, “Wildlife Encounter Companion”, with Beginner and Contributor modes.',
-      alt: 'Product overview slide: “Wildlife Encounter Companion is a safety-first mobile app that helps hikers observe wildlife responsibly and contribute useful information to conservation research.” Two columns describe Beginner Mode and Contributor Mode, beside shared principles: safe observation, location privacy, scientific contribution.' },
-    { file: 'deck1-target-users', node: '376:1165',
-      caption: 'Deck 1 — three target groups and their goals.',
-      alt: 'Target users and goals slide with three photos of people outdoors, listing goals for beginner and intermediate hikers, experienced hikers and contributors, and researchers and park staff.' },
-  ],
-  personas: [
+  wireframes: [
     { file: 'deck1-personas', node: '376:862',
-      caption: 'Deck 1 — first personas. Fiona was a contributor with Wilderness First Aid training.',
+      caption: 'First personas: Zoey, a beginner day hiker, and Fiona, an experienced contributor.',
       alt: 'First persona slide: Zoey, 24, Richmond BC, a beginner day hiker, and Fiona, Burnaby BC, an experienced hiker and camper, each with goals, challenges and a use scenario.' },
-    { file: 'deck2-personas', node: '688:1399',
-      caption: 'Deck 2 — Fiona becomes an approved reviewer who checks new users’ submissions.',
-      alt: 'Revised persona slide: Zoey unchanged; Fiona now has completed platform reviewer training, reviews records within her approved species and region, and explains her decisions to new users.' },
-  ],
-  problem: [
-    { file: 'deck2-problem', node: '688:1419',
-      caption: 'Deck 2 — the final problem statement with who, what, when and where.',
-      alt: 'Problem statement slide with the how-might-we question and short who, what, when and where answers, beside a photo of a bear holding a fish.' },
-  ],
-  journey: [
+    { file: 'deck1-beginner-wireflow', node: '376:917',
+      caption: 'Black-and-white wireframe of the beginner flow, from the home screen (“Notice more. Disturb less.”) to a submitted record.',
+      alt: 'Wildlife wireflow slide: a grey wireframe home screen titled “Hi, Zoey” with the tagline “Notice more. Disturb less.” and Beginner Mode and Experienced Contributor buttons, next to the steps of the beginner record flow.' },
+    { file: 'deck1-contributor-wireflow', node: '376:943',
+      caption: 'Black-and-white wireframe of the experienced contributor flow.',
+      alt: 'Wildlife wireflow slide: a grey wireframe home screen titled “Hi, Fiona” next to the steps of the experienced contributor flow, from downloading the offline guide to receiving research review results.' },
     { file: 'deck1-experience-map', node: '376:969',
-      caption: 'Deck 1 — the original experience map. The table above is the same content.',
+      caption: 'The original experience map. The table above is the same content.',
       alt: 'Experience map slide: a grid of eight stages from noticing wildlife to reflecting and learning, with rows for doing, thinking, feeling, touchpoints, pain points and opportunities, and an emotion line underneath.' },
   ],
-  features: [
-    { file: 'deck1-core-features', node: '376:882',
-      caption: 'Deck 1 — core features and interaction framework.',
-      alt: 'Core features slide: a three-column table pairing each core feature with what Beginner Mode and Contributor Mode offer.' },
-  ],
-  wireflows: [
-    { file: 'deck1-beginner-wireflow', node: '376:917',
-      caption: 'Deck 1 — the first beginner wireflow, from the home screen (“Notice more. Disturb less.”) to a submitted record.',
-      alt: 'Wildlife wireflow slide: a grey wireframe home screen titled “Hi, Zoey” with the tagline “Notice more. Disturb less.” and two mode buttons, next to the steps of the beginner record flow.' },
+  flows: [
+    { file: 'deck2-personas', node: '688:1399',
+      caption: 'Fiona becomes an approved reviewer who checks new users’ submissions.',
+      alt: 'Revised persona slide: Zoey unchanged; Fiona now has completed platform reviewer training, reviews records within her approved species and region, and explains her decisions to new users.' },
     { file: 'deck2-wireflows', node: '688:1500',
-      caption: 'Deck 2 — refined wire-flows add a third path, Reviewer Access.',
-      alt: 'Wire-flows slide: a wireframe “Choose your observation path” screen with Beginner Mode and Advanced Access cards, listed next to Beginner Mode, Advanced Access and Reviewer Access.' },
+      caption: 'Refined user flow: three paths — Beginner Mode, Advanced Access and Reviewer Access.',
+      alt: 'Wire-flows slide: a grey wireframe “Choose your observation path” screen with Beginner Mode and Advanced Access cards, listed next to Beginner Mode, Advanced Access and Reviewer Access.' },
     { file: 'deck3-prototype-wiring', node: '837:2827',
-      caption: 'Deck 3 — wiring the first clickable prototype in Figma.',
+      caption: 'Interaction: wiring the grey wireframes into a clickable prototype.',
       alt: 'Prototype slide: three grey wireframe screens — choose your observation path, beginner home and “Stay where you are” — connected by pink annotations describing each tap.' },
+    { file: 'deck2-colour', node: '688:1467',
+      caption: 'First theme — colour palette.',
+      alt: 'Early style guide colour slide: main background #FFF8E8, welcome text #F47C65, review label colours #CDE8D5 and #FFE28A, main icon #52635B, text #253858 and #000000.' },
+    { file: 'deck2-type', node: '688:1543',
+      caption: 'First theme — fonts: Afacad for the interface, Pacifico for welcomes.',
+      alt: 'Early style guide type slide showing Afacad in Regular, Medium, SemiBold and Bold, and Pacifico, each with the reason it was chosen.' },
+    { file: 'deck2-components', node: '688:1565',
+      caption: 'First theme — key components: buttons, navigation and interactions.',
+      alt: 'Early style guide components slide showing icon, filled, outlined and text buttons, a navigation bar with a central camera button, and sample interaction cards such as Edit observation.' },
   ],
-  'style-guide': [
+  mockup: [
     { file: 'deck3-colour', node: '837:1511',
-      caption: 'Deck 3 — colour: text, buttons, welcome accent, background and label chips.',
+      caption: 'Confirmed colour: text, buttons, welcome accent, background and label chips.',
       alt: 'Style guide colour slide with labelled swatches for Text 1, Text 2, Text 3, user profile, main button, secondary button, welcome text, main background and eight label colours.' },
     { file: 'deck3-type', node: '837:1654',
-      caption: 'Deck 3 — type: Afacad for the interface, Pacifico for welcomes.',
+      caption: 'Confirmed type: Afacad and Pacifico.',
       alt: 'Style guide type slide showing Afacad in Regular, Medium, SemiBold and Bold, and Pacifico, each with the reason it was chosen.' },
     { file: 'deck3-components', node: '837:1578',
-      caption: 'Deck 3 — buttons, navigation and interaction states.',
+      caption: 'Confirmed buttons, navigation and interaction states.',
       alt: 'Style guide components slide showing button styles, camera buttons, a navigation bar and selection states such as confirmed species, likely species and not enough evidence.' },
+    { file: 'deck3-interactive-mockup', node: '837:2946',
+      caption: 'The interactive mockup we took into user testing. Its bottom navigation shows icons only.',
+      alt: 'Interactive mockup slide: the beginner home screen “Hi, Zoey” with a photo prompt and an icon-only bottom navigation bar, next to short descriptions of Beginner Mode, Advanced Access and Reviewer Access.' },
   ],
   testing: [
     { file: 'deck4-participants', node: '988:3463',
-      caption: 'Deck 4 — participants and testing method.',
+      caption: 'Participants and testing method.',
       alt: 'Participants and testing method slide with three columns, User 1 to 3, each giving background, testing location, equipment (phone) and process.' },
     { file: 'deck4-user1', node: '988:3485',
-      caption: 'Deck 4 — Participant 1’s results, transcribed from their own words.',
+      caption: 'Participant 1’s results, transcribed from their own words.',
       alt: 'User 1 test results slide with three transcribed comments: the safety reminder made them pause, the icon-only navigation bar, and not knowing what “Record Later” did.' },
     { file: 'deck4-user2', node: '988:3474',
-      caption: 'Deck 4 — Participant 2’s results.',
+      caption: 'Participant 2’s results.',
       alt: 'User 2 test results slide with four comments: the difference between Advanced and Reviewer was unclear, some areas looked clickable but did not respond, the home screen changed between modes, and the navigation bar had no text.' },
-  ],
-  issues: [
     { file: 'deck4-advanced-issues', node: '988:3608',
-      caption: 'Deck 4 — Advanced Mode problems, their impact and possible solutions.',
+      caption: 'Advanced Mode problems, their impact and possible solutions.',
       alt: 'Advanced mode question and solution slide: a table of four problems with their issue type, user impact and a possible future solution.' },
-  ],
-  iterations: [
-    { file: 'deck3-interactive-mockup', node: '837:2946',
-      caption: 'Before testing — the deck 3 interactive mockup. Its bottom navigation shows icons only.',
-      alt: 'Interactive mockup slide: the earlier beginner home screen “Hi, Zoey” with a photo prompt and an icon-only bottom navigation bar, next to short descriptions of Beginner Mode, Advanced Access and Reviewer Access.' },
   ],
 };

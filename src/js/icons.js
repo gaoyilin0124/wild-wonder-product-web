@@ -8,9 +8,6 @@ export const icons = {
   beginner: svg('<path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/><circle cx="12" cy="8" r="4"/><path d="M16.5 3.5 19 6"/>'),
   advanced: svg('<path d="m3 19 6.5-11 4 6 2.5-3.5L21 19H3Z"/><path d="M9.5 8 8 5.5"/><path d="M8 5.5h3"/>'),
   reviewer: svg('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>'),
-  close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
-  prev: svg('<path d="M15 5l-7 7 7 7"/>'),
-  next: svg('<path d="M9 5l7 7-7 7"/>'),
 };
 
 // Figma logo for the Prototype link.
