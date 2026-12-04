@@ -194,13 +194,13 @@
 .role {
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
-  padding: var(--s-6) var(--s-5);
+  gap: var(--s-2);
+  padding: var(--s-5);
   border-radius: var(--r-3);
   background: var(--role-bg, var(--white));
 }
 
-.role[data-role='beginner'] { --role-bg: var(--white); }
+.role[data-role='beginner'] { --role-bg: #fffade; }
 .role[data-role='advanced'] { --role-bg: var(--chip-2); }
 .role[data-role='reviewer'] { --role-bg: var(--rose-grey); }
 
@@ -401,4 +401,12 @@
   color: var(--grey-600);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* Screens in "How it works" and "Features" show without the phone bezel or shadow. */
+.key-step .phone,
+.feature__media .phone {
+  padding: 0;
+  background: none;
+  box-shadow: none;
 }
