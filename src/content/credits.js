@@ -19,9 +19,9 @@ export const assetCredits = [
   { label: 'App screens', text: 'Designed by Team Qing in Figma (final mockup).' },
   { label: 'Icons in app screens', text: 'OpenBridge Icon Pack and Free Icon Pack 1800+ (Figma Community), icons8, flaticon.' },
   { label: 'Fonts', text: 'Afacad and Pacifico — SIL Open Font License 1.1, self-hosted from Google Fonts.' },
-  { label: 'Website icons & diagrams', text: 'Drawn by hand in SVG for this site.' },
+  { label: 'Figma logo', text: 'Figma brand mark, used only to link to our Figma file.' },
 ];
 
-// Third-party animal photos inside app screens: rights NOT cleared (Input Gate I5).
+// Third-party animal photos inside app screens: rights NOT cleared.
 // null = credit/licence still to be added.
 export const photoCredits = null;

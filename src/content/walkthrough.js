@@ -5,7 +5,7 @@
 //   file          base name in assets/screens/ (script writes <file>-360.webp + <file>-720.webp)
 //   flow          gallery group (see `flows` below)
 //   rightsCleared false = screen visibly embeds third-party animal photos (rights not cleared,
-//                 fine for local demo, must be replaced/cropped/credited before deploy — Track B, I5)
+//                 fine for local demo, must be replaced/cropped/credited before deploy)
 //
 // Regenerate images: `npm run img` (reads PNG exports from doc/figma/final-mockup, local only).
 
@@ -128,11 +128,9 @@ export const screens = [
     alt: 'Reviewer record detail for a Rhinoceros observation with behaviour, number, location and date, an Evidence and Review list (pictures 3, record 1) marked Clear or Unclear, and the observer’s notes.' },
 ];
 
-export const screenByNode = Object.fromEntries(screens.map((s) => [s.node, s]));
 export const screenByFile = Object.fromEntries(screens.map((s) => [s.file, s]));
 
 // Key path 1 — safety-first capture → submit (app-flows.md map).
-// Scroll-driven sticky phone on the landing page.
 export const keyPath = [
   { screen: 'keep-distance', step: 'Safety before the camera',
     text: 'Tapping the camera first asks you to keep your distance. If you are too close, the app says so — and “Record Later” is always an option.' },
@@ -146,7 +144,7 @@ export const keyPath = [
     text: 'Your record is already saved, so you can cancel identification without losing the evidence.' },
   { screen: 'id-suggestion', step: 'What might this be?',
     text: '“Possible deer — for information purposes only, this is not an official assessment.” You can also say “I’m not sure”.' },
-  { screen: 'id-saved', altScreen: 'id-pending', step: 'Tentative — or unknown',
+  { screen: 'id-saved', step: 'Tentative — or unknown',
     text: 'Use the tentative ID or keep the species unknown. Both are valid; human feedback can confirm or refine it later.' },
   { screen: 'edit-observation', step: 'Protect the location',
     text: 'Evidence 4 of 5. Check species, behaviour and number, and hide the accurate location of sensitive wildlife.' },
@@ -156,19 +154,19 @@ export const keyPath = [
     text: 'A receipt shows distinct states — Submitted, then In review — so you know what happens next.' },
 ];
 
-// Key paths 2–7 (app-flows.md "Key paths to animate"). Video recordings arrive in Track B (I7).
-// video: null → poster still + "Video TBD" slot.
+// Key paths 2–7 (app-flows.md "Key paths to animate").
+// video: path to a screen recording, or null → "TBD screen recording" note.
 export const videoPaths = [
-  { id: 'no-photo', title: 'No-photo alternate', poster: 'notes-describe',
+  { title: 'No-photo alternate',
     steps: ['Use notes instead', 'Describe what you see', 'Evidence saved'], video: null },
-  { id: 'honest-id', title: 'Honest identification', poster: 'id-suggestion',
+  { title: 'Honest identification',
     steps: ['Looking for suggestion', 'What might this be?', 'Tentative vs Keep Unknown'], video: null },
-  { id: 'protect-submit', title: 'Protect & submit', poster: 'ready-to-share',
+  { title: 'Protect & submit',
     steps: ['Edit observation (Hide Accurate Location)', 'Ready to share?', 'Submitting → Receipt'], video: null },
-  { id: 'feedback-loop', title: 'Feedback loop', poster: 'review-more-info',
+  { title: 'Feedback loop',
     steps: ['My observation', 'More information needed', 'Add notes / photos'], video: null },
-  { id: 'advanced', title: 'Advanced verification', poster: 'advanced-intro',
+  { title: 'Advanced verification',
     steps: ['Bear scenario quiz', 'Supporting evidence (Skip for now)', 'Approved → offline download'], video: null },
-  { id: 'reviewer', title: 'Reviewer', poster: 'review-queue',
+  { title: 'Reviewer',
     steps: ['Review queue', 'Evidence review', 'Decision'], video: null },
 ];
