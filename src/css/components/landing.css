@@ -403,10 +403,9 @@
   text-transform: uppercase;
 }
 
-/* Screens in "How it works" and "Features" show without the phone bezel or shadow. */
+/* Screens in "How it works" and "Features": thin dark outline, no shadow. */
 .key-step .phone,
 .feature__media .phone {
-  padding: 0;
-  background: none;
+  padding: 3px;
   box-shadow: none;
 }
