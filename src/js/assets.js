@@ -1,7 +1,7 @@
 import { screenByFile } from '../content/walkthrough.js';
 import { esc } from './util.js';
 
-const urls = import.meta.glob(['/assets/screens/*.webp', '/assets/process/*.webp'], {
+const urls = import.meta.glob(['/assets/screens/*.webp', '/assets/process/*.webp', '/assets/early/*.webp'], {
   eager: true,
   query: '?url',
   import: 'default',
@@ -33,4 +33,10 @@ export function slideFigure(slide) {
     </a>
     <figcaption>${esc(slide.caption)}</figcaption>
   </figure>`;
+}
+
+export function earlyScreen(item) {
+  const small = imageUrl('early', item.file, 240);
+  const large = imageUrl('early', item.file, 480);
+  return `<li><img src="${small}" srcset="${small} 240w, ${large} 480w" sizes="9rem" width="690" height="1410" alt="${esc(item.alt)}" loading="lazy" decoding="async"><span>${esc(item.label)}</span></li>`;
 }

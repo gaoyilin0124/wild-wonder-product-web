@@ -250,21 +250,10 @@
   color: #333;
 }
 
-.prototype,
 .more-paths {
   margin-top: var(--s-8);
 }
 
-.prototype__frame {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  min-height: 32rem;
-  margin-top: var(--s-5);
-  border: 1px solid rgb(0 0 0 / 0.1);
-  border-radius: var(--r-2);
-}
 
 .more-paths ul {
   margin-top: var(--s-5);

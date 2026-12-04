@@ -32,6 +32,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
 img,
 svg {
   display: block;

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { evidence } from '../src/content/process.js';
+import { earlyPrototype, evidence } from '../src/content/process.js';
 import { screens } from '../src/content/walkthrough.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +17,7 @@ const force = process.argv.includes('--force');
 const sets = [
   { src: 'final-mockup', out: 'assets/screens', widths: [360, 720], items: screens },
   { src: 'slides', out: 'assets/process', widths: [480, 960], items: Object.values(evidence).flat() },
+  { src: 'early-prototype', out: 'assets/early', widths: [240, 480], items: earlyPrototype },
 ];
 
 async function exists(p) {
@@ -36,9 +37,9 @@ async function encode(input, width) {
   throw new Error(`cannot fit ${path.basename(input)} @${width}w under ${MAX_BYTES / 1024} KB`);
 }
 
-function findExport(files, dir, node) {
-  const tag = `_${node.replace(':', '-')}_`;
-  const name = files.find((f) => f.includes(tag) && f.endsWith('.png'));
+function findExport(files, dir, node, src) {
+  const tag = node && `_${node.replace(':', '-')}_`;
+  const name = files.find((f) => (src ? f === src : f.includes(tag) && f.endsWith('.png')));
   return name ? path.join(dir, name) : null;
 }
 
@@ -48,9 +49,9 @@ async function convertSet({ src, out, widths, items }, problems) {
   await fs.mkdir(path.join(ROOT, out), { recursive: true });
 
   for (const item of items) {
-    const input = findExport(files, dir, item.node);
+    const input = findExport(files, dir, item.node, item.src);
     if (!input) {
-      problems.push(`no export for ${item.file} (${item.node}) in ${src}/`);
+      problems.push(`no export for ${item.file} (${item.node ?? item.src}) in ${src}/`);
       continue;
     }
     for (const w of widths) {

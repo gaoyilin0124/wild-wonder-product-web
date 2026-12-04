@@ -148,6 +148,29 @@ export const recoveryPaths = [
   'A failed upload retries with the same draft',
 ];
 
+export const earlyPrototype = [
+  { file: 'early-mode-select', src: 'gourp 11.png', label: 'Choose your observation path',
+    alt: 'Grey prototype screen “Choose your observation path” with two cards: Beginner Mode (guided observation tools, start immediately) and Advanced Access (detailed scientific tools, skills verification required).' },
+  { file: 'early-home', src: 'Frame 38.png', label: 'Beginner home',
+    alt: 'Grey prototype home screen “Hi, Zoey” with an empty image box, “Spotted a wild animal? Record what you saw and learn more about wildlife”, a Wildlife Safety card with View Safety Guide, Learn Wildlife and a camera button.' },
+  { file: 'early-track-route', src: 'Frame 29.png', label: 'Track route and time',
+    alt: 'Grey prototype screen “Start tracking your route and time” with a map showing 3.23 km, start time 08:30, estimated end time 11:30, distance travelled and a Start recording button.' },
+  { file: 'early-submit-record', src: 'Frame 30.png', label: 'Submit observation record',
+    alt: 'Grey prototype screen “Submit Observation Record” with evidence options Category, Tracks and Sounds, the Category option selected, and a “No wildlife was found” button.' },
+  { file: 'early-conditions', src: 'Frame 32.png', label: 'Weather, environment, behaviour',
+    alt: 'Grey prototype screen with drop-down lists for weather, environment and animal behaviour, an optional notes box and a Submit button.' },
+  { file: 'early-offline-protocol', src: 'Frame 27.png', label: 'Download offline protocol',
+    alt: 'Grey prototype screen “Download offline protocol” for Mountain Wildlife Monitoring: field protocol, species list and data forms, about 25 MB including maps and forms, with a Download button.' },
+  { file: 'early-hike-type', src: 'Frame 79.png', label: 'Select your hike type',
+    alt: 'Grey prototype screen “Select Your Hike Type” with three options — Wildlife Observation Study with an optional project name, Standard Hike, and Beginner Uploader Pending Review — and a Start button.' },
+  { file: 'early-no-wildlife', src: 'Frame 36.png', label: 'No wildlife was found',
+    alt: 'Grey prototype screen “Submit Observation Record” with Category, Tracks and Sounds options and the “No wildlife was found” button selected.' },
+  { file: 'early-no-findings', src: 'Frame 37.png', label: 'Submission with no findings',
+    alt: 'Grey prototype screen “Submission with no findings recorded” with a crossed-out camera icon, a checkbox “No target species were observed on this occasion” and a Submit record button.' },
+  { file: 'early-research-feedback', src: 'Frame 35.png', label: 'Research feedback received',
+    alt: 'Grey prototype screen “Research Feedback Received — Reviewed”, with the date of observation 2026/10/22, 8:00 AM to 2:00 PM, a thank-you note that the record was added to the wildlife observation dataset, and Return to homepage.' },
+];
+
 export const evidence = {
   mockup: [
     { file: 'deck3-primary-features', node: '837:2827',

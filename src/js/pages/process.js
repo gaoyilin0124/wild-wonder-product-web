@@ -1,10 +1,10 @@
 import { photoCredits, researchSources } from '../../content/credits.js';
 import { stats } from '../../content/landing.js';
 import {
-  chipTokens, evidence, featureMatrix, fourW, hmw, iterations, personas, problems,
+  chipTokens, earlyPrototype, evidence, featureMatrix, fourW, hmw, iterations, personas, problems,
   recoveryPaths, swatches, targetUsers, testing, typeRationale, voice, weekLeads,
 } from '../../content/process.js';
-import { phone, slideFigure } from '../assets.js';
+import { earlyScreen, phone, slideFigure } from '../assets.js';
 import { restoreHash } from '../nav.js';
 import { esc, mount } from '../util.js';
 
@@ -54,6 +54,8 @@ const week2 = `
   ${table('Core features by mode', featureMatrix.cols, featureMatrix.rows, 'table--wide')}`;
 
 const week3 = `
+  ${sub('early-prototype', 'Our early grey prototype')}
+  <ol class="pp-early" role="list">${earlyPrototype.map(earlyScreen).join('')}</ol>
   ${sub('problem', 'How might we')}
   <p class="pp-statement">${esc(hmw)}</p>
   <dl class="pp-facts">${fourW.map((w) => `<div><dt>${esc(w.k)}</dt><dd>${esc(w.v)}</dd></div>`).join('')}</dl>
