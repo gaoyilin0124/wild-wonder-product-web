@@ -1,4 +1,4 @@
-import { assetCredits, photoCredits, researchSources } from '../../content/credits.js';
+import { photoCredits, researchSources } from '../../content/credits.js';
 import { stats } from '../../content/landing.js';
 import {
   chipTokens, evidence, featureMatrix, fourW, hmw, iterations, personas, problems,
@@ -115,8 +115,6 @@ const links = (items) => items.map((r) => `<li><a href="${esc(r.url)}">${esc(r.l
 const references = `
   <h4>Research</h4>
   <ol class="pp-refs">${links(researchSources)}</ol>
-  <h4>Design assets</h4>
-  ${bullets(assetCredits.map((c) => `${c.label}: ${c.text}`))}
   <h4>Photos in app screens and slides</h4>
   <p>Animal and landscape photos are not our own. Sources as listed in our decks:</p>
   <ul class="pp-refs pp-refs--photos" role="list">${links(photoCredits)}</ul>`;

@@ -15,13 +15,6 @@ export const researchSources = [
   { label: 'Glacier National Park wildlife', url: 'https://www.mmrvpark.com/news/wildlife-in-glacier-national-park' },
 ];
 
-export const assetCredits = [
-  { label: 'App screens and slides', text: 'Designed by Team Qing in Figma.' },
-  { label: 'Icons in app screens', text: 'OpenBridge Icon Pack and Free Icon Pack 1800+ (Figma Community), icons8, flaticon, nicepng.' },
-  { label: 'Fonts', text: 'Afacad and Pacifico — SIL Open Font License 1.1, self-hosted from Google Fonts.' },
-  { label: 'Website icons', text: 'Drawn by hand in SVG for this site.' },
-];
-
 export const photoCredits = [
   { label: 'Rocky Mountaineer', url: 'https://www.rockymountaineer.com/sites/default/files/styles/node__blog_post__bp_blog_hero/public/bh_blog_hero/RM_Animals_Bear_Salmon_0.jpg' },
   { label: 'WWF Canada — Frank Parhizgar', url: 'https://wwf.ca/wp-content/uploads/2020/05/Beaver-at-waters-edge-in-Algonquin-Provincial-Park-Ontario-c-Frank-Parhizgar-WWF-Canada-1024x681.jpg' },
