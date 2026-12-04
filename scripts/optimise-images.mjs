@@ -1,17 +1,4 @@
 #!/usr/bin/env node
-// Turn the team's Figma PNG exports into small WebP files for the site.
-//
-//   app screens  doc/figma/final-mockup/*.png → assets/screens/<file>-{360,720}.webp
-//   deck slides  doc/figma/slides/*.png       → assets/process/<file>-{480,960}.webp
-//   logo         doc/figma/logo/logo.svg      → assets/logo.svg
-//   share image  logo + home screen           → public/og-image.png (1200×630)
-//
-// Export files are named <prefix>_<nodeId>_<name>.png, so each image is found by its Figma
-// node ID (listed in src/content/walkthrough.js and src/content/process.js).
-// The doc/ folder stays on the team's machines; only the outputs are published.
-//
-// Usage: npm run img            (skip outputs that already exist)
-//        npm run img -- --force (re-encode everything)
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -41,7 +28,6 @@ async function exists(p) {
   }
 }
 
-/** Largest quality that keeps the file under MAX_BYTES. */
 async function encode(input, width) {
   for (const quality of QUALITIES) {
     const buf = await sharp(input).resize({ width }).webp({ quality, effort: 5 }).toBuffer();
@@ -50,7 +36,6 @@ async function encode(input, width) {
   throw new Error(`cannot fit ${path.basename(input)} @${width}w under ${MAX_BYTES / 1024} KB`);
 }
 
-/** Path of the PNG export for a Figma node, or null. */
 function findExport(files, dir, node) {
   const tag = `_${node.replace(':', '-')}_`;
   const name = files.find((f) => f.includes(tag) && f.endsWith('.png'));
@@ -78,12 +63,12 @@ async function convertSet({ src, out, widths, items }, problems) {
   }
 }
 
-/** Social share card: logo on the left, the home screen on the right. */
 async function shareImage() {
   const target = path.join(ROOT, 'public/og-image.png');
   if (!force && (await exists(target))) return;
   const dir = path.join(FIGMA, 'final-mockup');
   const home = findExport(await fs.readdir(dir), dir, screens.find((s) => s.file === 'home').node);
+  if (!home) throw new Error('no export for the home screen, needed for public/og-image.png');
   const logo = await sharp(path.join(FIGMA, 'logo/logo.svg'), { density: 600 }).resize(340).png().toBuffer();
   const phone = await sharp(home).resize({ height: 560 }).png().toBuffer();
   await fs.mkdir(path.dirname(target), { recursive: true });

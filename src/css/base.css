@@ -1,5 +1,3 @@
-/* Reset + typography + focus + reduced motion. */
-
 *,
 *::before,
 *::after {
@@ -24,6 +22,7 @@ html {
 
 body {
   min-height: 100vh;
+  padding-bottom: 4rem;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -34,26 +33,13 @@ body {
 }
 
 img,
-svg,
-video {
+svg {
   display: block;
   max-width: 100%;
 }
 
 img {
   height: auto;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
 }
 
 h1,
@@ -97,7 +83,6 @@ ol[role='list'] {
   padding: 0;
 }
 
-/* visible focus everywhere */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;

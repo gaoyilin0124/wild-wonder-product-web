@@ -1,7 +1,3 @@
-// Process page content, told week by week. Material comes from our four Figma decks
-// (1 Research · 2 Prototyping · 3 WildWonder · 4 Testing and Refining).
-
-// One intro paragraph per week (keyed by the week's section id in process/index.html).
 export const weekLeads = {
   research: 'Through our research, we have investigated how people engage with open science through everyday activities, such as observing birds, plants and the Northern Lights. Our research has led us to focus on wildlife, whilst hikers may wish to know what animals they have spotted, they also need to know how to respond and record their observations without disturbing the animals.',
   wireframes: 'We turned the research into two potential users, Zoey and Fiona, and sketched black-and-white wireframes of how each of them would record wildlife.',
@@ -10,7 +6,6 @@ export const weekLeads = {
   testing: 'We tested the prototype with three participants and changed the design based on what we saw and heard.',
 };
 
-// Week 1 problem summary (the team’s own wording).
 export const problems = [
   'Walkers may not be aware of the correct safety distance',
   'It is difficult for people to tell online whether the animals in the photographs are the correct species.',
@@ -18,7 +13,6 @@ export const problems = [
   'Ordinary hobbyists rarely have the opportunity to actively participate in open science or to keep abreast of developments regarding animal sightings.',
 ];
 
-// Week 1 target users and goals (deck 1).
 export const targetUsers = [
   { group: 'Beginner & intermediate hikers',
     goals: ['Identify animals encountered outdoors', 'Clear species-specific safety guidance', 'Save observations through a simple process'] },
@@ -28,7 +22,6 @@ export const targetUsers = [
     goals: ['Consistent, verifiable field records', 'Review ID and data quality', 'Protect sensitive locations'] },
 ];
 
-// Week 2 personas (Fiona became an approved reviewer in deck 2).
 export const personas = [
   { name: 'Zoey', meta: '24 · Richmond BC', tag: 'Beginner → intermediate day hiker, ~2 hikes/month',
     goals: ['Identify an unfamiliar animal', 'Know how to respond safely', 'Save the encounter and get expert feedback'],
@@ -40,7 +33,6 @@ export const personas = [
     scenario: 'Documents wildlife on hikes and reviews new users’ submissions; checks evidence, explains decisions, requests more info, then submits protected data to researchers.' },
 ];
 
-// Week 3 problem statement (deck 2).
 export const hmw = 'How might we help beginner hikers safely document wildlife encounters and learn through feedback from approved community reviewers, while protecting wildlife and supporting meaningful contributions to open science?';
 export const fourW = [
   { k: 'Who', v: 'Beginner hikers like Zoey, supported by approved reviewers like Fiona' },
@@ -49,7 +41,6 @@ export const fourW = [
   { k: 'Where', v: 'Trails and natural areas with offline support; review later at home' },
 ];
 
-// Week 2 core features and interaction framework (deck 1).
 export const featureMatrix = {
   cols: ['Feature', 'Beginner', 'Contributor / Advanced'],
   rows: [
@@ -63,7 +54,6 @@ export const featureMatrix = {
   ],
 };
 
-// Week 4 confirmed style guide (values rendered live from tokens.css custom properties).
 export const swatches = [
   { token: '--bg', name: 'Main background' },
   { token: '--green-100', name: 'Main button' },
@@ -88,7 +78,6 @@ export const voice = [
   'Submission does not guarantee scientific verification or research use.',
 ];
 
-// Week 5 usability testing. Quotes are verbatim; participants stay anonymous.
 export const testing = {
   method: 'Methods used: think-aloud, direct observation of first taps, pauses, backtracking and requests for help, and a follow-up interview',
   workflows: [
@@ -125,7 +114,6 @@ export const testing = {
   ],
 };
 
-// Refinements visible in the final mockup; `screen` shows the result.
 export const iterations = [
   { title: 'Labelled bottom navigation',
     why: 'Participant 1 had to tap icon-only tabs one by one.',
@@ -149,7 +137,6 @@ export const iterations = [
     screen: 'review-decision' },
 ];
 
-// Week 3 recovery and alternate paths built into the key path.
 export const recoveryPaths = [
   'Safety before camera: “Keep your distance”, with Record Later always available',
   'Camera and location permissions can be declined',
@@ -161,9 +148,6 @@ export const recoveryPaths = [
   'A failed upload retries with the same draft',
 ];
 
-// Deck slides shown at the end of a week, keyed by the week's section id (week 4 only).
-//   file  base name in assets/process/ (<file>-480.webp + <file>-960.webp)
-//   node  Figma node ID of the slide on the decks page
 export const evidence = {
   mockup: [
     { file: 'deck3-colour', node: '837:1511',

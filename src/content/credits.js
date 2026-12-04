@@ -1,7 +1,3 @@
-// Sources and credits, listed on the process page (#references).
-// Research and image sources come from the “reference” slides at the end of our decks.
-
-// Stat sources first (landing page “Why”), then the decks’ research resources.
 export const researchSources = [
   { label: '2012 Canadian Nature Survey — 89% and 64% participation figures', url: 'https://biodivcanada.ca/reports/canadiannaturesurvey' },
   { label: 'U.S. Fish & Wildlife Service — 2022 Economic Contributions of Wildlife Watching in the United States (148.3M and 73.3M figures)', url: 'https://www.fws.gov/media/2022-economic-contributions-wildlife-watching-united-states-addendum' },
@@ -26,8 +22,6 @@ export const assetCredits = [
   { label: 'Website icons', text: 'Drawn by hand in SVG for this site.' },
 ];
 
-// Animal and landscape photos used inside app screens and deck slides, as listed in the
-// decks’ “Image” references. Google Images thumbnails are listed as the decks recorded them.
 export const photoCredits = [
   { label: 'Rocky Mountaineer', url: 'https://www.rockymountaineer.com/sites/default/files/styles/node__blog_post__bp_blog_hero/public/bh_blog_hero/RM_Animals_Bear_Salmon_0.jpg' },
   { label: 'WWF Canada — Frank Parhizgar', url: 'https://wwf.ca/wp-content/uploads/2020/05/Beaver-at-waters-edge-in-Algonquin-Provincial-Park-Ontario-c-Frank-Parhizgar-WWF-Canada-1024x681.jpg' },

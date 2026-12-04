@@ -1,8 +1,3 @@
-// Landing page content. Copy comes from the team's Figma decks and final mockup.
-// Sources for every stat are listed on the process page (credits.js → researchSources).
-
-// Deck 1, “Evidence of Public Interest in Wildlife”.
-// 89% / 64%: 2012 Canadian Nature Survey. 148.3M / 73.3M: U.S. Fish & Wildlife Service, 2022.
 export const stats = [
   { value: '89%', label: 'of Canadian adults participated in at least one nature-based activity.' },
   { value: '64%', label: 'participated in hiking, climbing or horseback riding.' },
@@ -10,7 +5,6 @@ export const stats = [
   { value: '73.3M', label: 'travelled away from home to observe wildlife.' },
 ];
 
-// Deck 1 research findings (verbatim), grouped under the three core user goals from deck 3.
 export const problemGroups = [
   { goal: 'Stay safe', findings: [
     'Hikers may not know the correct safety distance.',
@@ -26,7 +20,6 @@ export const problemGroups = [
   ] },
 ];
 
-// The three roles (mode-select screen, deck 2 personas).
 export const roles = [
   { id: 'beginner', name: 'Beginner Mode', persona: 'Zoey, 24 · Richmond BC',
     who: 'Beginner and intermediate hikers',
@@ -42,7 +35,6 @@ export const roles = [
     access: 'Review observations after additional training and approval.' },
 ];
 
-// Six features; `microcopy` is quoted verbatim from the screen shown.
 export const features = [
   { title: 'Safety before camera', screen: 'keep-distance',
     text: 'Opening the camera starts with “Keep your distance”. If you are too close, the app tells you to move away — or to record later.',

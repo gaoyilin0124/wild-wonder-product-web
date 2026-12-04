@@ -1,8 +1,8 @@
-// Landing page: renders data-driven sections from src/content/landing.js + walkthrough.js.
 import { features, problemGroups, roles, stats } from '../../content/landing.js';
 import { keyPath, morePaths } from '../../content/walkthrough.js';
 import { phone } from '../assets.js';
 import { icons } from '../icons.js';
+import { restoreHash } from '../nav.js';
 import { esc, mount } from '../util.js';
 
 const renderStats = () =>
@@ -39,12 +39,11 @@ const renderRoles = () =>
     )
     .join('');
 
-// Key path as a numbered grid of screens: the whole flow is visible at once.
 const renderKeyPath = () =>
   keyPath
     .map(
       (s, i) => `<li class="key-step">
-        ${phone(s.screen, { width: 180 })}
+        ${phone(s.screen, 180)}
         <h3><span class="key-step__num" aria-hidden="true">${i + 1}</span>${esc(s.step)}</h3>
         <p>${esc(s.text)}</p>
       </li>`,
@@ -52,7 +51,7 @@ const renderKeyPath = () =>
     .join('');
 
 const renderPath = (p) => `<li class="path-card">
-    ${phone(p.screen, { width: 96 })}
+    ${phone(p.screen, 96)}
     <div>
       <h4>${esc(p.title)}</h4>
       <ol>${p.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -63,7 +62,7 @@ const renderFeatures = () =>
   features
     .map(
       (f, i) => `<li class="feature">
-        <div class="feature__media">${phone(f.screen, { width: 230 })}</div>
+        <div class="feature__media">${phone(f.screen, 230)}</div>
         <div class="feature__body">
           <span class="feature__num">FEATURE ${String(i + 1).padStart(2, '0')}</span>
           <h3>${esc(f.title)}</h3>
@@ -81,4 +80,5 @@ export function render() {
   mount('[data-render="key-path"]', renderKeyPath());
   mount('[data-render="more-paths"]', morePaths.map(renderPath).join(''));
   mount('[data-render="features"]', renderFeatures());
+  restoreHash();
 }

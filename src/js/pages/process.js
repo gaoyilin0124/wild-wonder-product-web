@@ -1,6 +1,3 @@
-// Process page: one row per week, built from src/content/process.js.
-// Layout follows a simple case-study pattern: week + title on the left, story on the right,
-// with deck slides at the end of the story where a week has them (week 4).
 import { assetCredits, photoCredits, researchSources } from '../../content/credits.js';
 import { stats } from '../../content/landing.js';
 import {
@@ -11,13 +8,11 @@ import { phone, slideFigure } from '../assets.js';
 import { restoreHash } from '../nav.js';
 import { esc, mount } from '../util.js';
 
-/** Chevron bullet list (the page's main list style). */
-const bullets = (items) => `<ul class="pp-list">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+const bullets = (items) => `<ul class="pp-list" role="list">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
-/** Sub-heading inside a week; `id` keeps older deep links (e.g. #personas) working. */
 const sub = (id, title) => `<h4 id="${id}">${esc(title)}</h4>`;
 
-function table(caption, cols, rows, cls = '') {
+function table(caption, cols, rows, cls) {
   const head = cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
   const body = rows
     .map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`)
@@ -27,13 +22,12 @@ function table(caption, cols, rows, cls = '') {
     <thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
-// ---------- week 1: research & finding the problem ----------
 const week1 = `
   ${bullets(problems)}
   <div class="pp-cards">
     <section class="pp-card" aria-labelledby="interest-title">
       <h4 id="interest-title">A wealth of data indicates public interest in wildlife</h4>
-      <ul class="pp-stats">${stats
+      <ul class="pp-stats" role="list">${stats
         .map((s) => `<li><strong>${esc(s.value)}</strong> ${esc(s.label)}</li>`)
         .join('')}</ul>
     </section>
@@ -43,10 +37,9 @@ const week1 = `
     </section>
   </div>`;
 
-// ---------- week 2: wireframes & potential users ----------
 const week2 = `
   ${sub('personas', 'Potential users')}
-  <div class="pp-cols pp-cols--2">${personas
+  <div class="pp-cols">${personas
     .map(
       (p) => `<article class="persona">
         <h5 class="persona__name">${esc(p.name)} <span>${esc(p.meta)}</span></h5>
@@ -60,7 +53,6 @@ const week2 = `
   ${sub('features', 'Features by mode')}
   ${table('Core features by mode', featureMatrix.cols, featureMatrix.rows, 'table--wide')}`;
 
-// ---------- week 3: user flow, interaction & first theme ----------
 const week3 = `
   ${sub('problem', 'How might we')}
   <p class="pp-statement">${esc(hmw)}</p>
@@ -68,18 +60,19 @@ const week3 = `
   ${sub('wireflows', 'A safe way out at every step')}
   ${bullets(recoveryPaths)}`;
 
-// ---------- week 4: confirmed style, interaction & mockup ----------
-// Colour values are read from tokens.css so the guide always matches the site.
 function week4() {
   const css = getComputedStyle(document.documentElement);
-  const value = (t) => css.getPropertyValue(t).trim().toUpperCase();
+  const value = (t) => {
+    const hex = css.getPropertyValue(t).trim().toUpperCase();
+    return hex.length === 4 ? `#${[...hex.slice(1)].map((c) => c + c).join('')}` : hex;
+  };
   return `
     ${sub('style-guide', 'Our confirmed style')}
-    <ul class="pp-swatches">${swatches
+    <ul class="pp-swatches" role="list">${swatches
       .map((s) => `<li><span style="background:var(${s.token})"></span><code>${esc(value(s.token))}</code>${esc(s.name)}</li>`)
       .join('')}</ul>
     <p class="pp-chips">${chipTokens.map((t) => `<span class="chip" style="--chip-bg:var(${t})">${esc(value(t))}</span>`).join('')}</p>
-    <div class="pp-cols pp-cols--2">
+    <div class="pp-cols">
       <div><p class="pp-type">Afacad</p><p>${esc(typeRationale.afacad)}</p></div>
       <div><p class="pp-type accent">Hi, Zoey</p><p>Pacifico — ${esc(typeRationale.pacifico)}</p></div>
     </div>
@@ -87,8 +80,6 @@ function week4() {
     ${bullets(voice)}`;
 }
 
-// ---------- week 5: user testing & changes ----------
-// Findings as prose: problem in bold, then issue type, impact and the proposed fix.
 const week5 = `
   ${bullets([
     `Conducted usability tests with ${testing.participants.length} participants, using the Figma prototype on their own phones`,
@@ -101,7 +92,7 @@ const week5 = `
   ${testing.findings
     .map(
       (f) => `<h5>${esc(f.mode)}</h5>
-        <ul class="pp-list">${f.rows
+        <ul class="pp-list" role="list">${f.rows
           .map(([problem, type, impact, fix]) => `<li><strong>${esc(problem)}.</strong> ${esc(type)} — ${esc(impact)}. Proposed: ${esc(fix)}.</li>`)
           .join('')}</ul>`,
     )
@@ -110,7 +101,7 @@ const week5 = `
   <div class="pp-solutions">${iterations
     .map(
       (it) => `<article class="pp-solution">
-        ${phone(it.screen, { width: 130 })}
+        ${phone(it.screen, 130)}
         <div>
           <h5>${esc(it.title)}</h5>
           <p>${esc(it.why)} <strong>${esc(it.change)}</strong></p>
@@ -119,8 +110,7 @@ const week5 = `
     )
     .join('')}</div>`;
 
-// ---------- references ----------
-const links = (items) => items.map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a></li>`).join('');
+const links = (items) => items.map((r) => `<li><a href="${esc(r.url)}">${esc(r.label)}</a></li>`).join('');
 
 const references = `
   <h4>Research</h4>
@@ -129,9 +119,8 @@ const references = `
   ${bullets(assetCredits.map((c) => `${c.label}: ${c.text}`))}
   <h4>Photos in app screens and slides</h4>
   <p>Animal and landscape photos are not our own. Sources as listed in our decks:</p>
-  <ul class="pp-refs pp-refs--photos">${links(photoCredits)}</ul>`;
+  <ul class="pp-refs pp-refs--photos" role="list">${links(photoCredits)}</ul>`;
 
-/** Week intro, story, then that week's deck slides (if any). */
 function row(id, html) {
   const lead = weekLeads[id] ? `<p class="pp-lead">${esc(weekLeads[id])}</p>` : '';
   const slides = evidence[id] ?? [];

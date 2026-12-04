@@ -1,6 +1,3 @@
-/* Design tokens — WildWonder, from the app’s Figma style guide (frames 837:1511 / 837:1654).
-   Website extends the app system: same palette + type. */
-
 @font-face {
   font-family: 'Afacad';
   src: url('/assets/fonts/afacad-latin-var.woff2') format('woff2');
@@ -18,18 +15,16 @@
 }
 
 :root {
-  /* colour — style guide */
-  --bg: #fcf9f0;          /* Main background */
-  --green-100: #e5eddf;   /* Main button */
-  --green-700: #4e645b;   /* Secondary button · user profile · brand text */
-  --coral: #ff725e;       /* Welcome text — DECORATION ONLY (2.55:1 on bg) */
-  --navy: #1f395c;        /* Text 3 as used on final screens (guide: #253858) */
-  --black: #000000;       /* Text 2 — body */
-  --grey-600: #5f5f5f;    /* secondary text */
-  --white: #ffffff;       /* Text 1 on dark · cards */
-  --rose-grey: #e3dadd;   /* User profile */
+  --bg: #fcf9f0;
+  --green-100: #e5eddf;
+  --green-700: #4e645b;
+  --coral: #ff725e;
+  --navy: #1f395c;
+  --black: #000000;
+  --grey-600: #5f5f5f;
+  --white: #ffffff;
+  --rose-grey: #e3dadd;
 
-  /* label chips */
   --chip-1: #deddbd;
   --chip-2: #d8e7ec;
   --chip-3: #d8dfe3;
@@ -39,32 +34,28 @@
   --chip-7: #ffbda4;
   --chip-8: #ffe17b;
 
-  /* derived (site only) */
   --text: #1a1a1a;
   --line: #d9d6c8;
   --green-900: #33443d;
   --focus: #1f395c;
 
-  /* type */
   --font-ui: 'Afacad', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-accent: 'Pacifico', 'Brush Script MT', cursive;
-  --fs-sm: 0.9375rem;                                  /* 15 */
-  --fs-body: 1.0625rem;                                /* 17 */
-  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);   /* 18–20 */
-  --fs-h3: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);     /* 22–28 */
-  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 2.5rem);        /* 32–40 */
-  --fs-hero: clamp(3rem, 1.6rem + 5.6vw, 5rem);        /* 48–80 */
+  --fs-sm: 0.9375rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 2.5rem);
+  --fs-hero: clamp(3rem, 1.6rem + 5.6vw, 5rem);
   --lh-tight: 1.08;
   --lh-body: 1.55;
 
-  /* shape */
   --r-chip: 5px;
   --r-1: 10px;
   --r-2: 15px;
   --r-3: 20px;
   --r-pill: 100px;
 
-  /* space */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -77,11 +68,9 @@
   --container: 72rem;
   --gutter: clamp(1.125rem, 0.5rem + 3vw, 2.5rem);
 
-  /* elevation */
   --shadow-1: 0 1px 2px rgb(31 57 92 / 0.06), 0 4px 14px rgb(31 57 92 / 0.06);
   --shadow-phone: 0 30px 60px -20px rgb(31 57 92 / 0.35), 0 12px 24px -12px rgb(31 57 92 / 0.25);
 
-  /* motion */
   --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 
   --header-h: 4rem;

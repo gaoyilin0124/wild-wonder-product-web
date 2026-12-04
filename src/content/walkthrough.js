@@ -1,12 +1,3 @@
-// App screens + the key path shown on the landing page.
-//
-// `screens` maps every app screen used on the site to its image file.
-//   node   Figma node ID on the final mockup page — stable across Figma edits.
-//   file   base name in assets/screens/ (<file>-360.webp + <file>-720.webp)
-// Animal photos inside some screens are credited on the process page (credits.js).
-//
-// Regenerate images: `npm run img` (reads the team's local Figma PNG exports).
-
 export const screens = [
   { file: 'home', node: '990:1648',
     alt: 'Beginner home screen greeting “Hi, Zoey”, with a Wildlife Safety Guide card, a photo prompt “Spotted a wild animal? Tap the camera to record what you saw”, a Learn Wildlife card, a recent Canada Goose observation, and a labelled bottom bar: Home, Explore, camera, Saved, Profile.' },
@@ -50,7 +41,6 @@ export const screens = [
 
 export const screenByFile = Object.fromEntries(screens.map((s) => [s.file, s]));
 
-// Key path — safety-first capture → submit. Numbered grid in “How it works”.
 export const keyPath = [
   { screen: 'keep-distance', step: 'Safety before the camera',
     text: 'Tapping the camera first asks you to keep your distance. If you are too close, the app says so — and “Record Later” is always an option.' },
@@ -74,7 +64,6 @@ export const keyPath = [
     text: 'A receipt shows distinct states — Submitted, then In review — so you know what happens next.' },
 ];
 
-// Other paths through the app, shown as small cards under the key path.
 export const morePaths = [
   { title: 'No-photo alternate', screen: 'notes-describe',
     steps: ['Use notes instead', 'Describe what you see', 'Evidence saved'] },
