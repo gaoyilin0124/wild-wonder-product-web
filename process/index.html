@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Process — WildWonder</title>
+    <meta name="description" content="The design process behind WildWonder: research, personas, journey map, wireflows, style guide, user testing, iterations and final UI. IAT 334 · Team Qing." />
+    <meta name="theme-color" content="#FCF9F0" />
+    <meta property="og:title" content="Process — WildWonder" />
+    <meta property="og:description" content="A safety-first wildlife observation app concept for hikers. IAT 334 · Team Qing." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/afacad-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body class="process" data-page="process" data-root="../">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="../" aria-label="WildWonder home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="10" fill="#4E645B"/><g fill="#FCF9F0"><ellipse cx="16" cy="20" rx="5.2" ry="4.4"/><circle cx="9.6" cy="14" r="2.3"/><circle cx="13.6" cy="9.8" r="2.3"/><circle cx="18.4" cy="9.8" r="2.3"/><circle cx="22.4" cy="14" r="2.3"/></g></svg>
+          <span>WildWonder</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="../process/" aria-current="page">Process</a></li>
+            <li><a href="../team/">Team</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="page-hero">
+        <div class="contours" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M-20 420c90-60 160-40 230-90s110-150 230-150 190 110 380 60"/><path d="M-20 460c100-60 180-30 250-80s120-140 230-140 190 120 360 80"/><path d="M520 60c50-30 120-20 150 20s20 90-40 100-150-10-150-60 10-40 40-60Z"/><path d="M545 80c30-18 80-12 100 12s10 55-25 60-95-5-95-35 0-25 20-37Z"/></svg></div>
+        <div class="container">
+          <p class="eyebrow">Design process</p>
+          <h1>How we designed WildWonder</h1>
+          <p>Four research and design decks — from open-science research to a tested, refined app. Every section below can be linked directly, e.g. <code>/process/#testing</code>.</p>
+        </div>
+      </div>
+      <nav class="subnav" aria-label="On this page">
+        <div class="container" data-render="subnav"></div>
+      </nav>
+
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Overview</p>
+            <h2 id="overview-title">Research → prototype → WildWonder → test &amp; refine</h2>
+            <p>The project evolved over four decks; the product got its name in deck 3.</p>
+          </header>
+          <ol class="timeline" role="list" data-render="timeline"></ol>
+        </div>
+      </section>
+      <section class="section section--tint" id="research" aria-labelledby="research-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Research</p>
+            <h2 id="research-title">What we learned about hikers, wildlife and open science</h2>
+          </header>
+          <div data-render="research"></div>
+        </div>
+      </section>
+      <section class="section" id="personas" aria-labelledby="personas-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Personas</p>
+            <h2 id="personas-title">Zoey and Fiona</h2>
+            <p>A beginner who needs guidance in the moment, and an approved reviewer who turns records into reliable data.</p>
+          </header>
+          <div class="personas" data-render="personas"></div>
+        </div>
+      </section>
+      <section class="section section--tint" id="problem" aria-labelledby="problem-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Problem</p>
+            <h2 id="problem-title">Our “How might we”</h2>
+          </header>
+          <div data-render="problem"></div>
+        </div>
+      </section>
+      <section class="section" id="journey" aria-labelledby="journey-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Journey</p>
+            <h2 id="journey-title">Zoey’s experience map</h2>
+            <p>Eight stages from noticing an animal to reflecting on feedback — each pain point became a design opportunity.</p>
+          </header>
+          <div data-render="journey"></div>
+        </div>
+      </section>
+      <section class="section section--tint" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Core features × mode</h2>
+            <p>What Beginner and Contributor / Advanced users get from each feature.</p>
+          </header>
+          <div data-render="features"></div>
+        </div>
+      </section>
+      <section class="section" id="wireflows" aria-labelledby="wireflows-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Wireflows</p>
+            <h2 id="wireflows-title">The beginner record flow</h2>
+            <p>The key path through the final mockup, with the alternate and recovery branches marked.</p>
+          </header>
+          <div data-render="wireflows"></div>
+        </div>
+      </section>
+      <section class="section section--tint" id="style-guide" aria-labelledby="style-guide-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Style guide</p>
+            <h2 id="style-guide-title">Colour, type and components</h2>
+            <p>The website reuses the app’s design system so it feels like the product.</p>
+          </header>
+          <div data-render="style-guide"></div>
+        </div>
+      </section>
+      <section class="section" id="testing" aria-labelledby="testing-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">User testing</p>
+            <h2 id="testing-title">Three participants, three workflows</h2>
+          </header>
+          <div data-render="testing"></div>
+        </div>
+      </section>
+      <section class="section section--tint" id="iterations" aria-labelledby="iterations-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Iterations</p>
+            <h2 id="iterations-title">What changed after testing</h2>
+            <p>Before/after pairs. “Before” screens come from earlier iterations and are still being collected.</p>
+          </header>
+          <div data-render="iterations"></div>
+        </div>
+      </section>
+      <section class="section" id="final-ui" aria-labelledby="final-ui-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Final UI</p>
+            <h2 id="final-ui-title">The final screens, by flow</h2>
+            <p>Select a screen to enlarge it. Use the arrow keys to move between screens and Esc to close.</p>
+          </header>
+          <div data-render="gallery"></div>
+        </div>
+      </section>
+      <section class="section section--tint" id="references" aria-labelledby="references-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">References</p>
+            <h2 id="references-title">Sources &amp; credits</h2>
+          </header>
+          <div data-render="references"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"></footer>
+  </body>
+</html>
