@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+*.token
+
+# build / deps
+node_modules/
+dist/
+.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

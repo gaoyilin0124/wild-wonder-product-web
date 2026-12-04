@@ -1,0 +1,17 @@
+{
+  "name": "wildwonder-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "WildWonder product + process website — IAT 334 final, Team Qing D101",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "img": "node scripts/optimise-images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1"
+  }
+}
