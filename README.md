@@ -24,7 +24,7 @@ team/index.html       team
 src/css/              tokens, base, layout, components
 src/js/               page renderers + header behaviour
 src/content/*.js      all site copy and data — edit content here, not in the renderers
-assets/               fonts, logo, app screens and deck slides (webp), favicon
+assets/               fonts, logo (also the favicon), app screens and deck slides (webp)
 public/               copied as-is: social share image
 scripts/optimise-images.mjs   Figma PNG exports → WebP (`npm run img`)
 .github/workflows/    build and deploy to GitHub Pages on every push to main
