@@ -1,13 +1,12 @@
 // Process page: one row per week, built from src/content/process.js.
 // Layout follows a simple case-study pattern: week + title on the left, story on the right,
-// with that week's deck slides at the end of the story.
+// with deck slides at the end of the story where a week has them (week 4).
 import { assetCredits, photoCredits, researchSources } from '../../content/credits.js';
 import { stats } from '../../content/landing.js';
 import {
-  chipTokens, evidence, featureMatrix, fourW, hmw, iterations, journey, personas, problems,
-  recoveryPaths, swatches, targetUsers, testing, typeRationale, voice, weekLeads, wireflow,
+  chipTokens, evidence, featureMatrix, fourW, hmw, iterations, personas, problems,
+  recoveryPaths, swatches, targetUsers, testing, typeRationale, voice, weekLeads,
 } from '../../content/process.js';
-import { site } from '../../content/site.js';
 import { phone, slideFigure } from '../assets.js';
 import { restoreHash } from '../nav.js';
 import { esc, mount } from '../util.js';
@@ -58,10 +57,6 @@ const week2 = `
       </article>`,
     )
     .join('')}</div>
-  ${sub('journey', 'Zoey’s experience map')}
-  ${table('Experience map, scrolls horizontally', ['Stage', ...journey.stages.map((s) => `${s.n} ${s.stage}`)],
-    journey.rows.map((row, i) => [row, ...journey.stages.map((s) => s.cells[i])]), 'table--journey')}
-  <p><strong>Recovery paths:</strong> ${journey.recovery.map((r) => `${esc(r.name)} — ${esc(r.text)}`).join(' ')}</p>
   ${sub('features', 'Features by mode')}
   ${table('Core features by mode', featureMatrix.cols, featureMatrix.rows, 'table--wide')}`;
 
@@ -89,11 +84,7 @@ function week4() {
       <div><p class="pp-type accent">Hi, Zoey</p><p>Pacifico — ${esc(typeRationale.pacifico)}</p></div>
     </div>
     <h5>Voice</h5>
-    ${bullets(voice)}
-    ${sub('final-mockup', 'Interaction and mockup: the beginner record flow')}
-    <ol class="pp-screens" tabindex="0" aria-label="Beginner record flow, scrolls horizontally">${wireflow
-      .map((w) => `<li>${phone(w.screen, { width: 120 })}<span>${esc(w.label)}</span></li>`)
-      .join('')}</ol>`;
+    ${bullets(voice)}`;
 }
 
 // ---------- week 5: user testing & changes ----------
@@ -126,10 +117,7 @@ const week5 = `
         </div>
       </article>`,
     )
-    .join('')}</div>
-  <h5>Next steps</h5>
-  ${bullets(testing.futurePlan)}
-  <p><a href="${esc(site.links.earlierPrototype)}">Open the earlier interactive prototype (Figma) →</a></p>`;
+    .join('')}</div>`;
 
 // ---------- references ----------
 const links = (items) => items.map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a></li>`).join('');
@@ -143,7 +131,7 @@ const references = `
   <p>Animal and landscape photos are not our own. Sources as listed in our decks:</p>
   <ul class="pp-refs pp-refs--photos">${links(photoCredits)}</ul>`;
 
-/** Week intro, story, then that week's deck slides. */
+/** Week intro, story, then that week's deck slides (if any). */
 function row(id, html) {
   const lead = weekLeads[id] ? `<p class="pp-lead">${esc(weekLeads[id])}</p>` : '';
   const slides = evidence[id] ?? [];
