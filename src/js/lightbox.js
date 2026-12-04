@@ -2,13 +2,9 @@
 // Arrow keys / buttons step through all gallery screens; focus returns to the opener.
 import { phone, getScreen } from './assets.js';
 import { icons } from './icons.js';
-import { esc } from './util.js';
 
-/**
- * @param {HTMLElement} galleryRoot element containing [data-lightbox="<file>"] buttons
- * @param {{ showRights?: boolean }} [opts]
- */
-export function initLightbox(galleryRoot, opts = {}) {
+/** @param {HTMLElement | null} galleryRoot element containing [data-lightbox="<file>"] buttons */
+export function initLightbox(galleryRoot) {
   if (!galleryRoot) return;
   const triggers = [...galleryRoot.querySelectorAll('[data-lightbox]')];
   if (!triggers.length) return;
@@ -21,8 +17,10 @@ export function initLightbox(galleryRoot, opts = {}) {
     <button class="lightbox__close" type="button" data-close aria-label="Close">${icons.close}</button>
     <div class="lightbox__inner">
       <div data-slot></div>
-      <h2 class="lightbox__title" id="lightbox-title"></h2>
-      <p class="lightbox__meta" aria-live="polite"></p>
+      <div aria-live="polite">
+        <h2 class="lightbox__title" id="lightbox-title"></h2>
+        <p class="lightbox__meta"></p>
+      </div>
       <div class="lightbox__controls">
         <button class="btn btn--secondary" type="button" data-prev>${icons.prev}<span>Previous</span></button>
         <button class="btn btn--secondary" type="button" data-next><span>Next</span>${icons.next}</button>
@@ -41,8 +39,7 @@ export function initLightbox(galleryRoot, opts = {}) {
     const s = getScreen(files[index]);
     slot.innerHTML = phone(s.file, { width: 300, eager: true });
     title.textContent = s.title;
-    const rights = opts.showRights && !s.rightsCleared ? ' · contains third-party photo — rights not cleared' : '';
-    meta.innerHTML = `${esc(s.title)} — ${index + 1} of ${files.length} · Figma node ${esc(s.node)}${esc(rights)}`;
+    meta.textContent = `${index + 1} of ${files.length}`;
   };
 
   triggers.forEach((btn, i) =>

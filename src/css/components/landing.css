@@ -146,6 +146,12 @@
   margin-top: var(--s-2);
 }
 
+.stats__source {
+  margin-top: var(--s-3);
+  color: var(--navy);
+  font-size: var(--fs-sm);
+}
+
 .problem-groups {
   margin-top: var(--s-6);
   display: grid;
@@ -274,15 +280,12 @@
 }
 
 /* ---------- more paths ---------- */
-.video-slots {
+.more-paths {
   margin-top: var(--s-8);
 }
 
-.video-slots__head {
-  margin-bottom: var(--s-5);
-}
-
-.video-slots ul {
+.more-paths ul {
+  margin-top: var(--s-5);
   display: grid;
   gap: var(--s-4);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));

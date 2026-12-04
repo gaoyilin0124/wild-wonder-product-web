@@ -1,17 +1,16 @@
-// Landing page content. Every claim traces to doc/*.md (path noted per block).
-// Hero headline/one-liner is also hard-coded in index.html (works without JS).
+// Landing page content. Copy comes from the team's Figma decks and final mockup.
+// Sources for every stat are listed on the process page (credits.js → researchSources).
 
-// research.md §2 — deck 1 lists these without per-stat sources; map each to a source before publishing.
+// Deck 1, “Evidence of Public Interest in Wildlife”.
+// 89% / 64%: 2012 Canadian Nature Survey. 148.3M / 73.3M: U.S. Fish & Wildlife Service, 2022.
 export const stats = [
   { value: '89%', label: 'of Canadian adults participated in at least one nature-based activity.' },
   { value: '64%', label: 'participated in hiking, climbing or horseback riding.' },
   { value: '148.3M', label: 'U.S. residents participated in wildlife watching in 2022.' },
   { value: '73.3M', label: 'travelled away from home to observe wildlife.' },
-  { value: '300M+', label: 'verifiable observations shared through iNaturalist — 4M+ members, supporting ~7,000 research papers.' },
 ];
 
-// research.md §3 findings, grouped under the three core user goals of research.md §7.
-// (Grouping is an editorial choice for the site; findings text is verbatim.)
+// Deck 1 research findings (verbatim), grouped under the three core user goals from deck 3.
 export const problemGroups = [
   { goal: 'Stay safe', findings: [
     'Hikers may not know the correct safety distance.',
@@ -27,7 +26,7 @@ export const problemGroups = [
   ] },
 ];
 
-// PROJECT.md §3 + app-flows.md §2 + research.md §5.
+// The three roles (mode-select screen, deck 2 personas).
 export const roles = [
   { id: 'beginner', name: 'Beginner Mode', persona: 'Zoey, 24 · Richmond BC',
     who: 'Beginner and intermediate hikers',
@@ -43,42 +42,25 @@ export const roles = [
     access: 'Review observations after additional training and approval.' },
 ];
 
-
-// app-flows.md §4 (error recovery / alternates) + §5, design-system.md voice. Microcopy verbatim from screens.
+// Six features; `microcopy` is quoted verbatim from the screen shown.
 export const features = [
-  { id: 'safety', title: 'Safety before camera', screen: 'keep-distance',
+  { title: 'Safety before camera', screen: 'keep-distance',
     text: 'Opening the camera starts with “Keep your distance”. If you are too close, the app tells you to move away — or to record later.',
     microcopy: 'You are too close; please move further away before continuing to film, or refrain from filming altogether.' },
-  { id: 'notes', title: 'Notes when there is no photo', screen: 'notes-describe',
+  { title: 'Notes when there is no photo', screen: 'notes-describe',
     text: 'No clear shot? Use notes instead. A written description is saved as evidence, just like a photo.',
     microcopy: 'Describe what you see.' },
-  { id: 'id', title: 'Honest, tentative ID', screen: 'id-suggestion',
+  { title: 'Honest, tentative ID', screen: 'id-suggestion',
     text: 'Suggestions are labelled as possible, never official. “I’m not sure” and “Keep Unknown” are real answers.',
     microcopy: 'For information purposes only, this is not an official assessment.' },
-  { id: 'location', title: 'Location protection', screen: 'edit-observation',
+  { title: 'Location protection', screen: 'edit-observation',
     text: 'Hide the accurate location before sharing. The public sees an approximate area; precise sharing stays off.',
     microcopy: 'Approximate area – precise sharing OFF' },
-  { id: 'feedback', title: 'Review & learning feedback', screen: 'review-more-info',
+  { title: 'Review & learning feedback', screen: 'review-more-info',
     text: 'Approved reviewers confirm the ID or ask for more evidence, with written feedback on the record.',
     microcopy: 'Only use evidence you already have. Do not return to the place.' },
-  { id: 'offline', title: 'Offline advanced mode', screen: 'offline-download',
+  { title: 'Offline advanced mode', screen: 'offline-download',
     text: 'After a skills check, Advanced Access can download maps and research protocols for trails without signal.',
     microcopy: 'Offline package is ready and available without an internet connection.' },
 ];
 
-
-// user-testing.md — quotes verbatim, attributed only as Participant 1/2/3.
-// after: screen file shown as evidence, or null → TBD slot. before: earlier iteration → null.
-export const testingChanges = [
-  { participant: 'Participant 1',
-    quote: 'The bottom navigation bar only has icons, with no text, so I have to tap through them one by one…',
-    change: 'Bottom navigation now has text labels: Home · Explore · camera · Saved · Profile.',
-    before: null, after: 'home' },
-  { participant: 'Participant 2',
-    quote: 'When I switch from ‘Beginner’ mode to ‘Advanced’ mode, the home screen looks completely different… I need to get to know the app all over again.',
-    change: 'Beginner and Advanced homes now share one layout.',
-    before: null, after: 'advanced-home' },
-  { participant: 'Participant 3',
-    quote: 'If I’m hiking, I might not be able to stop and keep editing. Maybe it can be saved in the draft.',
-    change: null, before: null, after: null },
-];

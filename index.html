@@ -9,18 +9,22 @@
     <meta property="og:title" content="WildWonder — Notice more. Disturb less." />
     <meta property="og:description" content="A safety-first wildlife observation app concept for hikers. IAT 334 · Team Qing." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gaoyilin0124.github.io/wild-wonder-product-web/" />
+    <meta property="og:image" content="https://gaoyilin0124.github.io/wild-wonder-product-web/og-image.png" />
+    <meta property="og:image:alt" content="The WildWonder logo next to the app’s home screen." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://gaoyilin0124.github.io/wild-wonder-product-web/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/fonts/afacad-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <script>document.documentElement.classList.add('js');</script>
     <script type="module" src="/src/js/main.js"></script>
   </head>
-  <body data-page="landing" data-root="./">
+  <body data-page="landing">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="./" aria-label="WildWonder home">
-          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="10" fill="#4E645B"/><g fill="#FCF9F0"><ellipse cx="16" cy="20" rx="5.2" ry="4.4"/><circle cx="9.6" cy="14" r="2.3"/><circle cx="13.6" cy="9.8" r="2.3"/><circle cx="18.4" cy="9.8" r="2.3"/><circle cx="22.4" cy="14" r="2.3"/></g></svg>
+          <img src="/assets/logo.svg" alt="" width="40" height="40" />
           <span>WildWonder</span>
         </a>
         <nav class="site-nav" aria-label="Main">
@@ -56,13 +60,13 @@
             <div class="phone phone--front">
               <div class="phone__screen">
                 <img src="/assets/screens/home-720.webp" srcset="/assets/screens/home-360.webp 360w, /assets/screens/home-720.webp 720w" sizes="300px" width="402" height="874" fetchpriority="high"
-                  alt="Beginner home screen greeting “Hi, Zoey”, with a Wildlife Safety Guide card, a prompt to tap the camera to record what you saw, a recent observation, and a labelled bottom bar: Home, Explore, camera, Saved, Profile." />
+                  alt="Beginner home screen greeting “Hi, Zoey”, with a Wildlife Safety Guide card, a photo prompt “Spotted a wild animal? Tap the camera to record what you saw”, a Learn Wildlife card, a recent Canada Goose observation, and a labelled bottom bar: Home, Explore, camera, Saved, Profile." />
               </div>
             </div>
             <div class="phone phone--back">
               <div class="phone__screen">
                 <img src="/assets/screens/keep-distance-720.webp" srcset="/assets/screens/keep-distance-360.webp 360w, /assets/screens/keep-distance-720.webp 720w" sizes="230px" width="402" height="874"
-                  alt="“Keep your distance” warning screen with a distance gauge, shown before the camera opens, with Record Later and Continue buttons." />
+                  alt="Warning screen “Keep your distance” with a distance gauge and camera button. Text: “You are too close; please move further away before continuing to film, or refrain from filming altogether.” Buttons: Record Later and Continue." />
               </div>
             </div>
           </div>
@@ -78,6 +82,7 @@
             <p>Interest in nature is high. Our research found six gaps between a trail encounter and useful, safe open-science data.</p>
           </header>
           <ul class="stats" role="list" data-render="stats"></ul>
+          <p class="stats__source">Sources: 2012 Canadian Nature Survey; U.S. Fish &amp; Wildlife Service, 2022. <a href="./process/#references">All references</a></p>
           <div class="problem-groups" data-render="problems"></div>
         </div>
       </section>
@@ -94,7 +99,6 @@
         </div>
       </section>
 
-
       <!-- HOW IT WORKS -->
       <section class="section" id="how" aria-labelledby="how-title">
         <div class="container">
@@ -105,11 +109,9 @@
           </header>
           <ol class="key-path" role="list" data-render="key-path"></ol>
 
-          <div class="video-slots">
-            <header class="video-slots__head">
-              <h3>More paths through the app</h3>
-            </header>
-            <ul role="list" data-render="video-slots"></ul>
+          <div class="more-paths">
+            <h3>More paths through the app</h3>
+            <ul role="list" data-render="more-paths"></ul>
           </div>
         </div>
       </section>
@@ -125,10 +127,6 @@
           <ul class="features" role="list" data-render="features"></ul>
         </div>
       </section>
-
-
-
     </main>
-
-      </body>
+  </body>
 </html>

@@ -1,21 +1,12 @@
 /* Process page (case-study rows), tables, gallery + lightbox, team page. */
 
 .page-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2.5rem, 2rem + 2vw, 4rem);
 }
 
 .page-hero h1 {
   font-size: clamp(2.75rem, 1.8rem + 4vw, 4.5rem);
   letter-spacing: -0.025em;
-}
-
-.page-hero p {
-  margin-top: var(--s-4);
-  max-width: 40rem;
-  font-size: var(--fs-lead);
 }
 
 /* ---------- process page (case-study rows) ---------- */
@@ -37,6 +28,7 @@
 }
 
 .pp-meta dt,
+.pp-facts dt,
 .pp-kicker {
   color: var(--grey-600);
   font-size: 0.9375rem;
@@ -154,8 +146,8 @@
   font-weight: 600;
 }
 
-.persona__name {
-  font-size: 1.375rem !important;
+.pp-row__body .persona__name {
+  font-size: 1.375rem;
 }
 
 .persona__name span {
@@ -164,7 +156,7 @@
   font-weight: 400;
 }
 
-.persona > p + p {
+.persona > ul + p {
   margin-top: var(--s-4);
 }
 
@@ -179,11 +171,6 @@
   display: grid;
   gap: var(--s-4) var(--s-6);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-}
-
-.pp-facts dt {
-  color: var(--grey-600);
-  font-size: 0.9375rem;
 }
 
 .pp-facts dd {
@@ -283,23 +270,6 @@
   margin-top: var(--s-2);
 }
 
-.pp-todo {
-  display: inline-flex;
-  gap: var(--s-2);
-  align-items: baseline;
-  color: var(--grey-600);
-  font-size: var(--fs-sm);
-}
-
-.pp-todo span {
-  padding: 0 0.4rem;
-  border-radius: var(--r-chip);
-  background: var(--chip-8);
-  color: var(--black);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
 .pp-refs {
   display: grid;
   gap: var(--s-1);
@@ -308,6 +278,41 @@
 
 .pp-refs a {
   overflow-wrap: anywhere;
+}
+
+.pp-refs--photos {
+  display: block;
+  columns: 16rem;
+  column-gap: var(--s-6);
+  padding-left: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+/* deck slides at the end of a row; select one to open it full size */
+.pp-figures {
+  display: grid;
+  gap: var(--s-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+
+.pp-figure a {
+  display: block;
+  border-radius: var(--r-2);
+}
+
+.pp-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+}
+
+.pp-figure figcaption {
+  margin-top: var(--s-2);
+  color: var(--grey-600);
+  font-size: var(--fs-sm);
 }
 
 /* ---------- tables ---------- */
@@ -326,13 +331,6 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-sm);
-}
-
-.table caption {
-  padding: var(--s-3) var(--s-4);
-  text-align: left;
-  font-weight: 600;
-  color: var(--navy);
 }
 
 .table th,
@@ -357,12 +355,6 @@
 
 .table--journey {
   min-width: 64rem;
-}
-
-.table--journey thead th span {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--green-700);
 }
 
 .table--wide {
@@ -406,17 +398,6 @@
 
 .gallery__btn:hover .phone {
   transform: translateY(-3px);
-}
-
-.rights-flag {
-  display: inline-block;
-  margin-top: 2px;
-  padding: 0 0.35rem;
-  border-radius: var(--r-chip);
-  background: var(--chip-7);
-  color: var(--black);
-  font-size: 0.6875rem;
-  font-weight: 600;
 }
 
 /* ---------- lightbox ---------- */

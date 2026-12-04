@@ -14,7 +14,6 @@ import { initHeader } from './nav.js';
 const pages = {
   landing: () => import('./pages/landing.js'),
   process: () => import('./pages/process.js'),
-  team: () => import('./pages/team.js'),
 };
 
 function boot() {

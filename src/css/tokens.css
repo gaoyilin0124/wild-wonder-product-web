@@ -1,4 +1,4 @@
-/* Design tokens — WildWonder (doc/design-system.md, style guide frames 837:1511 / 837:1654).
+/* Design tokens — WildWonder, from the app’s Figma style guide (frames 837:1511 / 837:1654).
    Website extends the app system: same palette + type. */
 
 @font-face {
@@ -24,9 +24,8 @@
   --green-700: #4e645b;   /* Secondary button · user profile · brand text */
   --coral: #ff725e;       /* Welcome text — DECORATION ONLY (2.55:1 on bg) */
   --navy: #1f395c;        /* Text 3 as used on final screens (guide: #253858) */
-  --navy-guide: #253858;
   --black: #000000;       /* Text 2 — body */
-  --grey-600: #6b6b6b;    /* secondary text */
+  --grey-600: #5f5f5f;    /* secondary text */
   --white: #ffffff;       /* Text 1 on dark · cards */
   --rose-grey: #e3dadd;   /* User profile */
 
@@ -84,7 +83,6 @@
 
   /* motion */
   --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
-  --dur: 450ms;
 
   --header-h: 4rem;
 }

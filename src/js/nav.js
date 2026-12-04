@@ -1,17 +1,16 @@
-// Header scroll state + in-page section nav (process page): active link + deep links on load.
+// Header border on scroll, and re-scroll to the URL hash after a page renders its content.
 
 export function initHeader() {
   const header = document.querySelector('.site-header');
   if (!header) return;
   const sentinel = document.createElement('div');
+  sentinel.className = 'scroll-sentinel';
   sentinel.setAttribute('aria-hidden', 'true');
-  sentinel.style.cssText = 'position:absolute;top:0;height:1px;width:1px;';
   document.body.prepend(sentinel);
   new IntersectionObserver(([entry]) => {
     header.classList.toggle('is-scrolled', !entry.isIntersecting);
   }).observe(sentinel);
 }
-
 
 /** Content is rendered after load → re-apply the URL hash so deep links land on target. */
 export function restoreHash() {

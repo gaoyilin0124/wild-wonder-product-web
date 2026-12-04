@@ -1,23 +1,20 @@
 // Process page: one row per step of our process, built from src/content/process.js.
-// Layout follows a simple case-study pattern: label + title on the left, story on the right.
+// Layout follows a simple case-study pattern: label + title on the left, story on the right,
+// with the deck slides for that step at the end of the story.
 import { assetCredits, photoCredits, researchSources } from '../../content/credits.js';
-import { testingChanges } from '../../content/landing.js';
 import {
-  chipTokens, featureMatrix, fourW, hmw, iterations, journey, meta, personas, recoveryPaths,
-  researchFindings, swatches, targetUsers, testing, typeRationale, voice, wireflow,
+  chipTokens, evidence, featureMatrix, fourW, hmw, iterations, journey, meta, personas,
+  recoveryPaths, researchFindings, swatches, targetUsers, testing, typeRationale, voice, wireflow,
 } from '../../content/process.js';
 import { site } from '../../content/site.js';
 import { flows, screens } from '../../content/walkthrough.js';
-import { phone } from '../assets.js';
+import { phone, slideFigure } from '../assets.js';
 import { initLightbox } from '../lightbox.js';
 import { restoreHash } from '../nav.js';
 import { esc, mount } from '../util.js';
 
 /** Chevron bullet list (the page's main list style). */
 const bullets = (items) => `<ul class="pp-list">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
-
-/** Small note for process material that hasn't been exported from Figma yet. */
-const todo = (label) => `<p class="pp-todo"><span>TBD</span> ${esc(label)}</p>`;
 
 function table(caption, cols, rows, cls = '') {
   const head = cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
@@ -38,8 +35,7 @@ const researchHtml = `
   ${bullets(researchFindings)}
   <div class="pp-cols">${targetUsers
     .map((u) => `<div><h4>${esc(u.group)}</h4>${bullets(u.goals)}</div>`)
-    .join('')}</div>
-  ${todo('deck slides — research findings and evidence of public interest')}`;
+    .join('')}</div>`;
 
 const personasHtml = `
   <p class="pp-lead">A beginner who needs guidance in the moment, and an approved reviewer who turns records into reliable data.</p>
@@ -61,7 +57,7 @@ const problemHtml = `
 
 const journeyHtml = `
   <p class="pp-lead">Eight stages from noticing an animal to reflecting on feedback — each pain point became a design opportunity.</p>
-  ${table('Experience map, scrolls horizontally', ['', ...journey.stages.map((s) => `${s.n} ${s.stage}`)],
+  ${table('Experience map, scrolls horizontally', ['Stage', ...journey.stages.map((s) => `${s.n} ${s.stage}`)],
     journey.rows.map((row, i) => [row, ...journey.stages.map((s) => s.cells[i])]), 'table--journey')}
   <h4>Recovery paths</h4>
   ${bullets(journey.recovery.map((r) => `${r.name} — ${r.text}`))}`;
@@ -105,7 +101,6 @@ const galleryHtml = `
           (s) => `<li><button class="gallery__btn" type="button" data-lightbox="${esc(s.file)}" aria-label="Enlarge: ${esc(s.title)}">
             ${phone(s.file, { width: 110, decorative: true })}
             <span>${esc(s.title)}</span>
-            ${s.rightsCleared ? '' : '<span class="rights-flag">photo rights TBD</span>'}
           </button></li>`,
         )
         .join('');
@@ -115,20 +110,19 @@ const galleryHtml = `
 
 const testingHtml = `
   ${bullets([
-    'Conducted usability tests with 3 participants, using the Figma prototype on their own phones',
+    `Conducted usability tests with ${testing.participants.length} participants, using the Figma prototype on their own phones`,
     ...testing.participants.map((p) => `${p.id}: ${p.background} (${p.location})`),
-    'Methods used: think-aloud, direct observation of first taps, pauses, backtracking and requests for help, and a follow-up interview',
+    testing.method,
     ...testing.workflows.map((w) => `${w.role} workflow: ${w.task}`),
   ])}
-  ${todo('confirm testing location')}
-  ${testingChanges.map((c) => `<blockquote class="pp-quote"><p>“${esc(c.quote)}”</p><cite>— ${esc(c.participant)}</cite></blockquote>`).join('')}`;
+  ${testing.quotes.map((q) => `<blockquote class="pp-quote"><p>“${esc(q.text)}”</p><cite>— ${esc(q.participant)}</cite></blockquote>`).join('')}`;
 
-// Findings as prose: problem in bold, then impact and the proposed fix.
+// Findings as prose: problem in bold, then issue type, impact and the proposed fix.
 const issuesHtml = testing.findings
   .map(
     (f) => `<h4>${esc(f.mode)}</h4>
       <ul class="pp-list">${f.rows
-        .map(([problem, , impact, fix]) => `<li><strong>${esc(problem)}.</strong> ${esc(impact)}. Proposed: ${esc(fix)}.</li>`)
+        .map(([problem, type, impact, fix]) => `<li><strong>${esc(problem)}.</strong> ${esc(type)} — ${esc(impact)}. Proposed: ${esc(fix)}.</li>`)
         .join('')}</ul>`,
   )
   .join('');
@@ -138,7 +132,7 @@ const iterationsHtml = `
   <div class="pp-solutions">${iterations
     .map(
       (it) => `<article class="pp-solution">
-        ${it.after ? phone(it.after, { width: 150 }) : todo(it.afterTbd)}
+        ${phone(it.screen, { width: 130 })}
         <div>
           <h4>${esc(it.title)}</h4>
           <p>${esc(it.why)} <strong>${esc(it.change)}</strong></p>
@@ -148,27 +142,42 @@ const iterationsHtml = `
     .join('')}</div>
   <h4>Next steps</h4>
   ${bullets(testing.futurePlan)}
-  <p><a href="${esc(site.links.earlierPrototype)}" rel="noopener">Open the earlier interactive prototype (Figma) →</a></p>
-  ${todo('before screens — sketches, early wireframes and the earlier “Interactive mockup” iteration')}`;
+  <p><a href="${esc(site.links.earlierPrototype)}">Open the earlier interactive prototype (Figma) →</a></p>`;
+
+const links = (items) => items.map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a></li>`).join('');
 
 const referencesHtml = `
-  <ol class="pp-refs">${researchSources.map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a></li>`).join('')}</ol>
+  <h4>Research</h4>
+  <ol class="pp-refs">${links(researchSources)}</ol>
+  <h4>Design assets</h4>
   ${bullets(assetCredits.map((c) => `${c.label}: ${c.text}`))}
-  ${photoCredits ? bullets(photoCredits) : todo('photo credits — animal photos inside app screens are third-party; licences not cleared yet')}`;
+  <h4>Photos in app screens and slides</h4>
+  <p>Animal and landscape photos are not our own. Sources as listed in our decks:</p>
+  <ul class="pp-refs pp-refs--photos">${links(photoCredits)}</ul>`;
+
+/** Row markup followed by that row's deck slides. */
+function row(id, html) {
+  const slides = evidence[id] ?? [];
+  return slides.length ? `${html}<div class="pp-figures">${slides.map(slideFigure).join('')}</div>` : html;
+}
 
 export function render() {
+  const rows = {
+    research: researchHtml,
+    personas: personasHtml,
+    problem: problemHtml,
+    journey: journeyHtml,
+    features: featuresHtml,
+    wireflows: wireflowHtml,
+    'style-guide': styleGuideHtml(),
+    'final-ui': galleryHtml,
+    testing: testingHtml,
+    issues: issuesHtml,
+    iterations: iterationsHtml,
+    references: referencesHtml,
+  };
   mount('[data-render="meta"]', metaHtml);
-  mount('[data-render="research"]', researchHtml);
-  mount('[data-render="personas"]', personasHtml);
-  mount('[data-render="problem"]', problemHtml);
-  mount('[data-render="journey"]', journeyHtml);
-  mount('[data-render="features"]', featuresHtml);
-  mount('[data-render="wireflows"]', wireflowHtml);
-  mount('[data-render="style-guide"]', styleGuideHtml());
-  initLightbox(mount('[data-render="final-ui"]', galleryHtml), { showRights: true });
-  mount('[data-render="testing"]', testingHtml);
-  mount('[data-render="issues"]', issuesHtml);
-  mount('[data-render="iterations"]', iterationsHtml);
-  mount('[data-render="references"]', referencesHtml);
+  for (const [id, html] of Object.entries(rows)) mount(`[data-render="${id}"]`, row(id, html));
+  initLightbox(document.querySelector('[data-render="final-ui"]'));
   restoreHash();
 }

@@ -1,4 +1,4 @@
-/* Core components: header/nav, button, chip, card, section header, phone frame,
+/* Core components: header/nav, button, chip, section header, phone frame,
    Figma prototype link. */
 
 /* ---------- header / nav ---------- */
@@ -37,9 +37,9 @@
   letter-spacing: -0.01em;
 }
 
-.brand svg {
-  width: 30px;
-  height: 30px;
+.brand img {
+  width: 36px;
+  height: 36px;
   flex: none;
 }
 
@@ -124,14 +124,6 @@
   white-space: nowrap;
 }
 
-/* ---------- cards ---------- */
-.card {
-  background: var(--white);
-  border-radius: var(--r-3);
-  padding: var(--s-5);
-  box-shadow: var(--shadow-1);
-}
-
 /* ---------- section header ---------- */
 .section-head {
   max-width: 44rem;
@@ -194,12 +186,12 @@
   object-position: top;
 }
 
-.phone--sm {
-  --phone-w: 200px;
-}
-
-.phone--xs {
-  --phone-w: 150px;
+/* invisible marker at the top of the page; the header gets a border once it scrolls away */
+.scroll-sentinel {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
 }
 
 /* ---------- Figma prototype link (bottom-right) ---------- */

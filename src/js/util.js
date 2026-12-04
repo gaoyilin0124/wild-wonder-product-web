@@ -8,18 +8,12 @@ export function esc(value) {
 }
 
 /**
- * Fill every element matching `selector` with markup. Missing mount = silent no-op only
- * for optional mounts; required mounts warn so broken pages are noticed in dev.
+ * Fill the first element matching `selector` with markup; warn if the page has no such element.
  * @param {string} selector
  * @param {string} markup
- * @param {{ optional?: boolean }} [opts]
  */
-export function mount(selector, markup, opts = {}) {
+export function mount(selector, markup) {
   const el = document.querySelector(selector);
-  if (!el) {
-    if (!opts.optional) console.warn(`[render] mount not found: ${selector}`);
-    return null;
-  }
-  el.innerHTML = markup;
-  return el;
+  if (el) el.innerHTML = markup;
+  else console.warn(`[render] mount not found: ${selector}`);
 }
