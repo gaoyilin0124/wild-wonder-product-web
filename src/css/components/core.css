@@ -1,5 +1,5 @@
 /* Core components: header/nav, button, chip, card, section header, phone frame,
-   tbd placeholder, source tag, dev ribbon, footer. */
+   Figma prototype link. */
 
 /* ---------- header / nav ---------- */
 .site-header {
@@ -104,28 +104,9 @@
   --btn-fg: var(--green-900);
 }
 
-.btn--ghost {
-  background: transparent;
-  color: var(--green-700);
-  border-color: var(--green-700);
-}
-
-.btn--on-dark {
-  --btn-bg: var(--white);
-  --btn-fg: var(--green-900);
-}
-
 .btn svg {
   width: 1.1em;
   height: 1.1em;
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  font-weight: 600;
-  color: var(--green-700);
 }
 
 /* ---------- chips ---------- */
@@ -151,20 +132,10 @@
   box-shadow: var(--shadow-1);
 }
 
-.card--flat {
-  box-shadow: none;
-  border: 1px solid var(--line);
-}
-
 /* ---------- section header ---------- */
 .section-head {
   max-width: 44rem;
   margin-bottom: var(--s-7);
-}
-
-.section-head--center {
-  margin-inline: auto;
-  text-align: center;
 }
 
 .eyebrow {
@@ -187,18 +158,10 @@
   background: var(--coral);
 }
 
-.section--dark .eyebrow {
-  color: var(--chip-4);
-}
-
 .section-head p {
   margin-top: var(--s-4);
   font-size: var(--fs-lead);
   color: var(--grey-600);
-}
-
-.section--dark .section-head p {
-  color: rgb(255 255 255 / 0.85);
 }
 
 /* ---------- phone frame (402×874) ---------- */
@@ -239,62 +202,6 @@
   --phone-w: 150px;
 }
 
-/* ---------- TBD placeholder ---------- */
-.tbd {
-  display: grid;
-  place-items: center;
-  gap: var(--s-2);
-  min-height: var(--tbd-h, 10rem);
-  padding: var(--s-5);
-  border: 2px dashed var(--green-700);
-  border-radius: var(--r-2);
-  background: repeating-linear-gradient(
-    -45deg,
-    rgb(78 100 91 / 0.04) 0 10px,
-    transparent 10px 20px
-  );
-  color: var(--green-900);
-  text-align: center;
-  font-size: var(--fs-sm);
-}
-
-.tbd__label {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: var(--r-chip);
-  background: var(--chip-8);
-  color: var(--black);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-}
-
-.tbd--inline {
-  display: inline-flex;
-  min-height: 0;
-  padding: 0.15rem 0.6rem;
-  border-width: 1.5px;
-  border-radius: var(--r-chip);
-  gap: var(--s-2);
-}
-
-.section--dark .tbd {
-  border-color: rgb(255 255 255 / 0.7);
-  color: var(--white);
-}
-
-.source-tbd {
-  display: inline-block;
-  padding: 0 0.4rem;
-  border: 1.5px dashed currentColor;
-  border-radius: var(--r-chip);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: #7a4a00;
-  background: rgb(255 225 123 / 0.35);
-}
-
 /* ---------- Figma prototype link (bottom-right) ---------- */
 .figma-link {
   position: fixed;
@@ -323,61 +230,4 @@
 .figma-link svg {
   width: 13px;
   height: 20px;
-}
-
-/* ---------- footer ---------- */
-.site-footer {
-  padding-block: var(--s-7) var(--s-6);
-  background: var(--navy);
-  color: rgb(255 255 255 / 0.86);
-  font-size: var(--fs-sm);
-}
-
-.site-footer a {
-  color: var(--white);
-}
-
-.site-footer__grid {
-  display: grid;
-  gap: var(--s-6);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-}
-
-.site-footer h2 {
-  font-size: 1rem;
-  color: var(--white);
-  margin-bottom: var(--s-3);
-}
-
-.site-footer ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--s-1);
-}
-
-.site-footer .brand {
-  color: var(--white);
-}
-
-.site-footer__note {
-  margin-top: var(--s-7);
-  padding-top: var(--s-5);
-  border-top: 1px solid rgb(255 255 255 / 0.18);
-}
-
-/* decorative contour lines */
-.contours {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  color: var(--green-700);
-  opacity: 0.13;
-}
-
-.contours svg {
-  width: 100%;
-  height: 100%;
 }

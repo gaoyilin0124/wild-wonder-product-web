@@ -23,22 +23,3 @@ export function mount(selector, markup, opts = {}) {
   el.innerHTML = markup;
   return el;
 }
-
-/** Visible placeholder for missing material. @param {string} label @param {string} [cls] */
-export function tbd(label, cls = '') {
-  return `<div class="tbd ${cls}" role="note"><span class="tbd__label">TBD</span><span>${esc(label)}</span></div>`;
-}
-
-/** Inline TBD marker. @param {string} label */
-export function tbdInline(label) {
-  return `<span class="tbd tbd--inline" role="note"><span class="tbd__label">TBD</span>${esc(label)}</span>`;
-}
-
-/** "[source TBD]" tag when a claim has no source yet, otherwise a source link. */
-export function sourceTag(source) {
-  if (!source) return '<span class="source-tbd">[source TBD]</span>';
-  return `<a class="source-link" href="${esc(source.url)}" rel="noopener">${esc(source.label)}</a>`;
-}
-
-export const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;

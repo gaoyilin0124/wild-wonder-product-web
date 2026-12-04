@@ -5,11 +5,6 @@
   margin-inline: auto;
 }
 
-.container--narrow {
-  width: min(100% - 2 * var(--gutter), 48rem);
-  margin-inline: auto;
-}
-
 .section {
   padding-block: var(--section-y);
   position: relative;
@@ -17,20 +12,6 @@
 
 .section--tint {
   background: var(--green-100);
-}
-
-.section--dark {
-  background: var(--green-900);
-  color: var(--white);
-}
-
-.section--dark h2,
-.section--dark h3 {
-  color: var(--white);
-}
-
-.stack > * + * {
-  margin-top: var(--stack, var(--s-4));
 }
 
 .grid {
@@ -46,16 +27,8 @@
   align-items: center;
 }
 
-.split {
-  display: grid;
-  gap: var(--s-7);
-  align-items: center;
-}
-
 @media (min-width: 56rem) {
-  .split {
-    grid-template-columns: 1fr 1fr;
-  }
+  
 
   .split--reverse > :first-child {
     order: 2;
@@ -66,16 +39,10 @@ main:focus {
   outline: none;
 }
 
-/* reveal on scroll (only when JS is on and motion allowed) */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 700ms var(--ease), transform 700ms var(--ease);
-  }
+.section--compact {
+  padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+}
 
-  .js [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-  }
+.section--compact .section-head {
+  margin-bottom: var(--s-5);
 }

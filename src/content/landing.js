@@ -1,13 +1,13 @@
 // Landing page content. Every claim traces to doc/*.md (path noted per block).
 // Hero headline/one-liner is also hard-coded in index.html (works without JS).
 
-// research.md §2 — deck 1 lists these without per-stat sources → source: null → "[source TBD]".
+// research.md §2 — deck 1 lists these without per-stat sources; map each to a source before publishing.
 export const stats = [
-  { value: '89%', label: 'of Canadian adults participated in at least one nature-based activity.', source: null },
-  { value: '64%', label: 'participated in hiking, climbing or horseback riding.', source: null },
-  { value: '148.3M', label: 'U.S. residents participated in wildlife watching in 2022.', source: null },
-  { value: '73.3M', label: 'travelled away from home to observe wildlife.', source: null },
-  { value: '300M+', label: 'verifiable observations shared through iNaturalist — 4M+ members, supporting ~7,000 research papers.', source: null },
+  { value: '89%', label: 'of Canadian adults participated in at least one nature-based activity.' },
+  { value: '64%', label: 'participated in hiking, climbing or horseback riding.' },
+  { value: '148.3M', label: 'U.S. residents participated in wildlife watching in 2022.' },
+  { value: '73.3M', label: 'travelled away from home to observe wildlife.' },
+  { value: '300M+', label: 'verifiable observations shared through iNaturalist — 4M+ members, supporting ~7,000 research papers.' },
 ];
 
 // research.md §3 findings, grouped under the three core user goals of research.md §7.
@@ -43,13 +43,6 @@ export const roles = [
     access: 'Review observations after additional training and approval.' },
 ];
 
-// research.md §7 core user goals.
-export const pillars = [
-  { id: 'safe', name: 'Safe', text: 'Safety Guide, safe-location check, animal-awareness question and a distance warning — before the camera opens.' },
-  { id: 'identify', name: 'Identify', text: 'Camera, written notes, add more evidence, and an honest tentative identification.' },
-  { id: 'protect', name: 'Protect', text: 'Share an approximate location; sensitive coordinates stay hidden from the public.' },
-  { id: 'contribute', name: 'Contribute', text: 'Verification status, expert review and research-contribution feedback.' },
-];
 
 // app-flows.md §4 (error recovery / alternates) + §5, design-system.md voice. Microcopy verbatim from screens.
 export const features = [
@@ -73,14 +66,6 @@ export const features = [
     microcopy: 'Offline package is ready and available without an internet connection.' },
 ];
 
-// research.md §10.
-export const loop = [
-  { n: '01', title: 'User submission', text: 'Photo, sound, track or no-sighting, plus details.' },
-  { n: '02', title: 'Expert verification', text: 'A qualified reviewer checks species, evidence and completeness.' },
-  { n: '03', title: 'Location protection', text: 'Sensitive coordinates hidden from the public; approved researchers get access.' },
-  { n: '04', title: 'Approved research dataset', text: 'Verified records join a dataset researchers can use.' },
-  { n: '05', title: 'Research impact feedback', text: 'The hiker sees whether a record was verified, used or included.' },
-];
 
 // user-testing.md — quotes verbatim, attributed only as Participant 1/2/3.
 // after: screen file shown as evidence, or null → TBD slot. before: earlier iteration → null.

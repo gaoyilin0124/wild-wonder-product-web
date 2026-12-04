@@ -1,35 +1,4 @@
 // Process page content. Sources: research.md, user-testing.md, app-flows.md, design-system.md.
-// evidence: null → visible TBD slot (deck slides, sketches, earlier iterations,
-// testing photos). Never fake an image.
-
-// In-page nav (order = page order). website-plan.md IA.
-export const sections = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'research', label: 'Research' },
-  { id: 'personas', label: 'Personas' },
-  { id: 'problem', label: 'Problem' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'features', label: 'Features' },
-  { id: 'wireflows', label: 'Wireflows' },
-  { id: 'style-guide', label: 'Style guide' },
-  { id: 'testing', label: 'Testing' },
-  { id: 'iterations', label: 'Iterations' },
-  { id: 'final-ui', label: 'Final UI' },
-  { id: 'references', label: 'References' },
-];
-
-// research.md §1.
-export const timeline = [
-  { n: 1, title: 'Open Science – Wildlife Exploration',
-    text: '“Wildlife Encounter Companion” with Beginner and Contributor modes.', evidence: null },
-  { n: 2, title: 'Prototyping the Interactions',
-    text: 'Adds Reviewer Access; Fiona becomes an approved reviewer.', evidence: null },
-  { n: 3, title: 'WildWonder',
-    text: 'Product named WildWonder; style guide, app hierarchy and full mockup.', evidence: null },
-  { n: 4, title: 'Testing and Refining',
-    text: 'Three-person usability test, then fixes and a future plan.', evidence: null },
-];
-
 // research.md §3 (original order).
 export const researchFindings = [
   'Hikers may not know the correct safety distance.',
@@ -55,13 +24,11 @@ export const personas = [
   { name: 'Zoey', meta: '24 · Richmond BC', tag: 'Beginner → intermediate day hiker, ~2 hikes/month',
     goals: ['Identify an unfamiliar animal', 'Know how to respond safely', 'Save the encounter and get expert feedback'],
     challenges: ['Unsure of safe distances', 'Limited wildlife knowledge', 'May lose internet or panic'],
-    scenario: 'Unexpectedly sees bear cubs near a road and needs immediate safety guidance before recording.',
-    evidence: null },
+    scenario: 'Unexpectedly sees bear cubs near a road and needs immediate safety guidance before recording.' },
   { name: 'Fiona', meta: 'Burnaby BC', tag: 'Experienced hiker & camper; completed platform reviewer training; reviews records within approved species/region',
     goals: ['Record detailed evidence efficiently', 'Use clear review guidelines to validate findings', 'Provide reliable data for protective research', 'See how data supports conservation'],
     challenges: ['Basic ID apps lack field-recording tools', 'Routes and no-sighting info get lost', 'Precise locations may put wildlife at risk'],
-    scenario: 'Documents wildlife on hikes and reviews new users’ submissions; checks evidence, explains decisions, requests more info, then submits protected data to researchers.',
-    evidence: null },
+    scenario: 'Documents wildlife on hikes and reviews new users’ submissions; checks evidence, explains decisions, requests more info, then submits protected data to researchers.' },
 ];
 
 // research.md §6.
@@ -91,7 +58,6 @@ export const journey = {
     { name: 'Save & resume', text: 'No signal or weak evidence → draft.' },
     { name: 'Review & correct', text: 'Edit after review or feedback.' },
   ],
-  evidence: null, // deck slide "Experience map" (376:969)
 };
 
 // research.md §8.
@@ -108,22 +74,17 @@ export const featureMatrix = {
   ],
 };
 
-// app-flows.md map — beginner record flow as an HTML wireflow (branches = alternates).
+// app-flows.md map — beginner record flow, shown as a row of screens.
 export const wireflow = [
   { label: 'Home “Hi, Zoey”', screen: 'home' },
-  { label: 'Keep your distance', screen: 'keep-distance', branch: 'Record Later' },
-  { label: 'What did you see? 1/5', screen: 'evidence-method', branch: 'Use notes instead → Describe' },
-  { label: 'Keep this moment? 2/5', screen: 'keep-moment', branch: 'Retake from here' },
-  { label: 'Looking for suggestion 3/5', screen: 'id-loading', branch: 'Cancel identification' },
-  { label: 'What might this be?', screen: 'id-suggestion', branch: 'Keep Unknown' },
-  { label: 'Edit observation 4/5', screen: 'edit-observation', branch: 'Hide Accurate Location' },
+  { label: 'Keep your distance', screen: 'keep-distance' },
+  { label: 'What did you see? 1/5', screen: 'evidence-method' },
+  { label: 'Keep this moment? 2/5', screen: 'keep-moment' },
+  { label: 'Looking for suggestion 3/5', screen: 'id-loading' },
+  { label: 'What might this be?', screen: 'id-suggestion' },
+  { label: 'Edit observation 4/5', screen: 'edit-observation' },
   { label: 'Ready to share? 5/5', screen: 'ready-to-share' },
-  { label: 'Submitting → Receipt', screen: 'receipt', branch: 'Retry reuses same draft' },
-];
-export const wireflowEvidence = [
-  { label: 'Deck slide — Beginner Wireflow: Safe Wildlife Encounter (376:917)', evidence: null },
-  { label: 'Deck slide — Contributor Wireflow: Field Survey (376:943)', evidence: null },
-  { label: 'Deck slide — App hierarchy (deck 3)', evidence: null },
+  { label: 'Submitting → Receipt', screen: 'receipt' },
 ];
 
 // design-system.md (rendered live from tokens.css custom properties).
@@ -153,7 +114,6 @@ export const voice = [
 
 // user-testing.md.
 export const testing = {
-  method: '3 participants used the Figma prototype on their own phones and thought aloud. Observers noted first taps, pauses, backtracking and requests for help, followed by an interview.',
   workflows: [
     { role: 'Beginner', task: 'Record a wildlife encounter using notes when a photo is unavailable.' },
     { role: 'Advanced', task: 'Continue the verification process without uploading a certificate.' },
@@ -164,8 +124,6 @@ export const testing = {
     { id: 'Participant 2', background: 'Lives near Burnaby Mountain; often sees deer, black bears, small animals', location: 'At home' },
     { id: 'Participant 3', background: 'SFU Biology student; hikes; knows local wildlife', location: 'SFU Burnaby' },
   ],
-  // Deck overview also says "at SFU Surrey" — inconsistent with per-participant locations.
-  locationNote: null,
   findings: [
     { mode: 'Beginner', rows: [
       ['Safety reminder appears after tapping camera and interrupts the expected action', 'Experience', 'Users confused or skip reminder', 'Rename to “Start Safe Observation”, larger safe-distance graphic, clear “Continue to Camera”'],
@@ -184,8 +142,6 @@ export const testing = {
       ['“Additional evidence required” sends without explanation', 'Goal', 'Observers don’t know what to add', 'Options “More photos” / “More detailed notes” + required explanation'],
     ] },
   ],
-  findingCols: ['Problem', 'Type', 'Impact', 'Proposed solution'],
-  evidence: null, // testing photos / notes
   futurePlan: [
     'Clearer Switch Mode interaction (labels, instructions, feedback).',
     'Fix unresponsive / wrong-destination buttons.',
@@ -193,27 +149,48 @@ export const testing = {
   ],
 };
 
-// user-testing.md "Changes made". before = earlier iteration (null → TBD).
+// user-testing.md "Changes made".
 // after = final screen file, or null + afterTbd when the final frame is unconfirmed.
 export const iterations = [
   { title: '“Leave this observation?” draft dialog',
     why: 'Back from the evidence screen didn’t say whether a draft was saved.',
     change: 'Dialog: Save Draft / Leave Without Saving / Cancel.',
-    before: null, after: null, afterTbd: 'confirm which final frame shows the dialog' },
+    after: null, afterTbd: 'confirm which final frame shows the dialog' },
   { title: 'Labelled bottom navigation',
     why: 'Participant 1 had to tap icon-only tabs one by one.',
     change: 'Home · Explore · camera · Saved · Profile, with text labels.',
-    before: null, after: 'home' },
+    after: 'home' },
   { title: 'Role permissions on mode select',
     why: 'Advanced vs Reviewer difference was unclear.',
     change: 'Mode cards describe access; Advanced intro states reviewer access needs more verification.',
-    before: null, after: 'advanced-intro' },
+    after: 'advanced-intro' },
   { title: 'One home layout for both modes',
     why: 'Participant 2: switching modes felt like a new app.',
     change: 'Advanced home reuses the Beginner layout (“Hi, Zoey”, safety guide, recent observation).',
-    before: null, after: 'advanced-home' },
+    after: 'advanced-home' },
   { title: '“Skip for now” on certificate upload',
     why: 'Advanced task: continue verification without a certificate.',
     change: 'Supporting evidence is optional.',
-    before: null, after: 'supporting-evidence' },
+    after: 'supporting-evidence' },
+];
+
+// ---------- page layout copy (Roominate-style process page) ----------
+
+// Header meta grid. Brief paraphrases the course brief (PROJECT.md §2.1).
+export const meta = [
+  { label: 'Domain', value: 'Wildlife observation & open science' },
+  { label: 'Project Type', value: 'Interface Design for a Mobile App' },
+  { label: 'Brief', value: 'Use user testing, critique and research to produce a finished UI for the key path, onboarding, error recovery and alternate flows — grounded in the audience’s needs.', small: true },
+];
+
+// app-flows.md §4 — recovery and alternate paths built into the key path.
+export const recoveryPaths = [
+  'Safety before camera: “Keep your distance”, with Record Later always available',
+  'Camera and location permissions can be declined',
+  'No photo? Use notes instead',
+  'A distant or blurry photo is still accepted — retake from where you stand',
+  'Identification can be cancelled without losing evidence',
+  'Keep Unknown is a valid answer',
+  'Hide Accurate Location before sharing',
+  'A failed upload retries with the same draft',
 ];

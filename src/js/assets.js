@@ -10,7 +10,7 @@ const urls = import.meta.glob('/assets/screens/*.webp', {
 });
 
 /** @param {string} file @param {360|720} width */
-export function screenUrl(file, width) {
+function screenUrl(file, width) {
   const url = urls[`/assets/screens/${file}-${width}.webp`];
   if (!url) throw new Error(`missing image assets/screens/${file}-${width}.webp — run npm run img`);
   return url;
