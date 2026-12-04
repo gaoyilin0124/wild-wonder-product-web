@@ -22,16 +22,18 @@ index.html            landing page
 process/index.html    design process
 team/index.html       team
 src/css/              tokens, base, layout, components
-src/js/               page renderers + behaviour (walkthrough, lightbox, reveal)
+src/js/               page renderers + behaviour (header, gallery lightbox)
 src/content/*.js      all site copy and data — edit content here, not in the renderers
-assets/               fonts, optimised app screens (webp), favicon
-scripts/optimise-images.mjs   PNG → WebP for app screens (`npm run img`)
+assets/               fonts, logo, app screens and deck slides (webp), favicon
+public/               copied as-is: robots.txt, social share image
+scripts/optimise-images.mjs   Figma PNG exports → WebP (`npm run img`)
+.github/workflows/    build and deploy to GitHub Pages on every push to main
 ```
 
-Fields set to `null` in the content files render as visible **TBD** placeholders until real
-material is added. The "Prototype" button (bottom-right) links to our Figma file.
+The "Prototype" button (bottom-right) opens our clickable Figma prototype.
+Live site: https://gaoyilin0124.github.io/wild-wonder-product-web/
 
 ## Credits
 
-App screens designed by Team Qing in Figma. Fonts: Afacad and Pacifico (SIL Open Font License
-1.1). Research sources are listed on the process page.
+App screens, slides and logo designed by Team Qing in Figma. Fonts: Afacad and Pacifico (SIL
+Open Font License 1.1). Research sources and photo credits are listed on the process page.

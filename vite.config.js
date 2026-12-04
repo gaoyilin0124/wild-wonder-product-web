@@ -2,11 +2,12 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 // Multi-page build: landing, process, team.
-// base './' = relative asset URLs, so the build works at / or a GitHub Pages sub-path (I13).
-// Page links in HTML are relative (./process/, ../) so they survive a base-path change.
+// base './' = relative asset URLs, so the build works at / or under the GitHub Pages
+// sub-path. Page links in HTML are relative (./process/, ../) for the same reason.
+// public/ (Vite default) holds files copied as-is: robots.txt, the social share image.
+// assetsInlineLimit 0 keeps every image a separate, cacheable file instead of inlining it.
 export default defineConfig({
   base: './',
-  publicDir: false,
   build: {
     assetsInlineLimit: 0,
     rollupOptions: {
