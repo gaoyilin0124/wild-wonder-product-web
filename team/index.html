@@ -5,41 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Team — WildWonder</title>
     <meta name="description" content="Team Qing — the IAT 334 D101 team behind the WildWonder app concept." />
+    <meta name="theme-color" content="#FCF9F0" />
+    <meta property="og:title" content="Team — WildWonder" />
+    <meta property="og:description" content="A safety-first wildlife observation app concept for hikers. IAT 334 · Team Qing." />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/afacad-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js');</script>
     <script type="module" src="/src/js/main.js"></script>
   </head>
-  <body data-page="team">
+  <body data-page="team" data-root="../">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="container">
-        <a class="brand" href="../">WildWonder</a>
+      <div class="container site-header__inner">
+        <a class="brand" href="../" aria-label="WildWonder home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="10" fill="#4E645B"/><g fill="#FCF9F0"><ellipse cx="16" cy="20" rx="5.2" ry="4.4"/><circle cx="9.6" cy="14" r="2.3"/><circle cx="13.6" cy="9.8" r="2.3"/><circle cx="18.4" cy="9.8" r="2.3"/><circle cx="22.4" cy="14" r="2.3"/></g></svg>
+          <span>WildWonder</span>
+        </a>
         <nav class="site-nav" aria-label="Main">
           <ul>
-          <li><a href="../">Home</a></li>
-          <li><a href="../process/">Process</a></li>
-          <li><a href="../team/" aria-current="page">Team</a></li>
+            <li><a href="../">Home</a></li>
+            <li><a href="../process/">Process</a></li>
+            <li><a href="../team/" aria-current="page">Team</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main id="main" class="container page-head">
-      <h1>Team Qing</h1>
-      <p class="muted">IAT 334 · D101</p>
-      <ul class="team-list" data-render="team"></ul>
+    <main id="main" tabindex="-1">
+      <div class="page-hero">
+        <div class="contours" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M-20 420c90-60 160-40 230-90s110-150 230-150 190 110 380 60"/><path d="M-20 460c100-60 180-30 250-80s120-140 230-140 190 120 360 80"/><path d="M520 60c50-30 120-20 150 20s20 90-40 100-150-10-150-60 10-40 40-60Z"/><path d="M545 80c30-18 80-12 100 12s10 55-25 60-95-5-95-35 0-25 20-37Z"/></svg></div>
+        <div class="container">
+          <p class="eyebrow">IAT 334 · D101</p>
+          <h1>Team Qing</h1>
+          <p>The four designers behind WildWonder.</p>
+        </div>
+      </div>
+      <section class="section" aria-label="Team members">
+        <div class="container">
+          <ul class="team-grid" role="list" data-render="team">
+            <li>Yilin Gao</li><li>Jingran Qian</li><li>Cecilia Liu</li><li>Qing Liang</li>
+          </ul>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>WildWonder · Team Qing · IAT 334 · D101 — Yilin Gao, Jingran Qian, Cecilia Liu, Qing Liang.</p>
-        <p>Student concept project — WildWonder is not a released app. App screens designed by Team Qing in Figma. <a href="../process/#references">Sources &amp; credits</a></p>
-      </div>
-    </footer>
-
-    <a class="figma-link" href="https://www.figma.com/design/zFOj3MnD7bGpXd4NIabVA0/IAT-334?node-id=102-222" target="_blank" rel="noopener">
-      <svg viewBox="0 0 38 57" aria-hidden="true" focusable="false"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
-      <span>Prototype<span class="visually-hidden"> (opens our Figma file in a new tab)</span></span>
-    </a>
+    <footer class="site-footer"></footer>
   </body>
 </html>

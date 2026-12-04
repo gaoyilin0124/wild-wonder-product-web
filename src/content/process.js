@@ -2,6 +2,22 @@
 // evidence: null → visible TBD slot (deck slides, sketches, earlier iterations,
 // testing photos). Never fake an image.
 
+// In-page nav (order = page order). website-plan.md IA.
+export const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'research', label: 'Research' },
+  { id: 'personas', label: 'Personas' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'features', label: 'Features' },
+  { id: 'wireflows', label: 'Wireflows' },
+  { id: 'style-guide', label: 'Style guide' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'iterations', label: 'Iterations' },
+  { id: 'final-ui', label: 'Final UI' },
+  { id: 'references', label: 'References' },
+];
+
 // research.md §1.
 export const timeline = [
   { n: 1, title: 'Open Science – Wildlife Exploration',
@@ -39,11 +55,13 @@ export const personas = [
   { name: 'Zoey', meta: '24 · Richmond BC', tag: 'Beginner → intermediate day hiker, ~2 hikes/month',
     goals: ['Identify an unfamiliar animal', 'Know how to respond safely', 'Save the encounter and get expert feedback'],
     challenges: ['Unsure of safe distances', 'Limited wildlife knowledge', 'May lose internet or panic'],
-    scenario: 'Unexpectedly sees bear cubs near a road and needs immediate safety guidance before recording.' },
+    scenario: 'Unexpectedly sees bear cubs near a road and needs immediate safety guidance before recording.',
+    evidence: null },
   { name: 'Fiona', meta: 'Burnaby BC', tag: 'Experienced hiker & camper; completed platform reviewer training; reviews records within approved species/region',
     goals: ['Record detailed evidence efficiently', 'Use clear review guidelines to validate findings', 'Provide reliable data for protective research', 'See how data supports conservation'],
     challenges: ['Basic ID apps lack field-recording tools', 'Routes and no-sighting info get lost', 'Precise locations may put wildlife at risk'],
-    scenario: 'Documents wildlife on hikes and reviews new users’ submissions; checks evidence, explains decisions, requests more info, then submits protected data to researchers.' },
+    scenario: 'Documents wildlife on hikes and reviews new users’ submissions; checks evidence, explains decisions, requests more info, then submits protected data to researchers.',
+    evidence: null },
 ];
 
 // research.md §6.
@@ -175,32 +193,27 @@ export const testing = {
   ],
 };
 
-// user-testing.md "Changes made".
+// user-testing.md "Changes made". before = earlier iteration (null → TBD).
 // after = final screen file, or null + afterTbd when the final frame is unconfirmed.
-// Earlier-iteration "before" screens are not exported yet (shown as one TBD note).
 export const iterations = [
   { title: '“Leave this observation?” draft dialog',
     why: 'Back from the evidence screen didn’t say whether a draft was saved.',
     change: 'Dialog: Save Draft / Leave Without Saving / Cancel.',
-    after: null, afterTbd: 'final screen showing the dialog' },
+    before: null, after: null, afterTbd: 'confirm which final frame shows the dialog' },
   { title: 'Labelled bottom navigation',
     why: 'Participant 1 had to tap icon-only tabs one by one.',
     change: 'Home · Explore · camera · Saved · Profile, with text labels.',
-    after: 'home' },
+    before: null, after: 'home' },
   { title: 'Role permissions on mode select',
     why: 'Advanced vs Reviewer difference was unclear.',
     change: 'Mode cards describe access; Advanced intro states reviewer access needs more verification.',
-    after: 'advanced-intro' },
+    before: null, after: 'advanced-intro' },
   { title: 'One home layout for both modes',
     why: 'Participant 2: switching modes felt like a new app.',
     change: 'Advanced home reuses the Beginner layout (“Hi, Zoey”, safety guide, recent observation).',
-    after: 'advanced-home' },
+    before: null, after: 'advanced-home' },
   { title: '“Skip for now” on certificate upload',
     why: 'Advanced task: continue verification without a certificate.',
     change: 'Supporting evidence is optional.',
-    after: 'supporting-evidence' },
+    before: null, after: 'supporting-evidence' },
 ];
-
-// Earlier iteration ("Interactive mockup" page in Figma) — process evidence only.
-export const earlierPrototype =
-  'https://www.figma.com/proto/zFOj3MnD7bGpXd4NIabVA0/IAT-334?node-id=320-671&page-id=62%3A82&starting-point-node-id=320%3A683';

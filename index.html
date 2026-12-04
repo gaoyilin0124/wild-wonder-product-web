@@ -4,93 +4,170 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WildWonder — Notice more. Disturb less.</title>
-    <meta name="description" content="WildWonder is a safety-first mobile app concept for hikers to safely document wildlife encounters and contribute to open science. IAT 334 student project by Team Qing." />
+    <meta name="description" content="WildWonder is a safety-first mobile app concept that helps hikers safely document wildlife encounters, receive tentative identification, protect sensitive locations and contribute to open science. IAT 334 student project by Team Qing." />
+    <meta name="theme-color" content="#FCF9F0" />
+    <meta property="og:title" content="WildWonder — Notice more. Disturb less." />
+    <meta property="og:description" content="A safety-first wildlife observation app concept for hikers. IAT 334 · Team Qing." />
+    <meta property="og:type" content="website" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/afacad-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js');</script>
     <script type="module" src="/src/js/main.js"></script>
   </head>
-  <body data-page="landing">
+  <body data-page="landing" data-root="./">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="container">
-        <a class="brand" href="./">WildWonder</a>
+      <div class="container site-header__inner">
+        <a class="brand" href="./" aria-label="WildWonder home">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="10" fill="#4E645B"/><g fill="#FCF9F0"><ellipse cx="16" cy="20" rx="5.2" ry="4.4"/><circle cx="9.6" cy="14" r="2.3"/><circle cx="13.6" cy="9.8" r="2.3"/><circle cx="18.4" cy="9.8" r="2.3"/><circle cx="22.4" cy="14" r="2.3"/></g></svg>
+          <span>WildWonder</span>
+        </a>
         <nav class="site-nav" aria-label="Main">
           <ul>
-          <li><a href="" aria-current="page">Home</a></li>
-          <li><a href="process/">Process</a></li>
-          <li><a href="team/">Team</a></li>
+            <li><a href="./" aria-current="page">Home</a></li>
+            <li><a href="./process/">Process</a></li>
+            <li><a href="./team/">Team</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main id="main">
-      <section class="hero container" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title">WildWonder</h1>
-          <p class="tagline">Notice more. Disturb less.</p>
-          <p class="lead">A mobile app that helps hikers safely document wildlife encounters, receive tentative identification, protect sensitive locations, and contribute useful observations to wildlife research.</p>
-          <p class="actions">
-            <a class="btn" href="process/">See the process</a>
-            <a class="btn btn--secondary" href="#how">How it works</a>
-          </p>
+    <main id="main" tabindex="-1">
+      <!-- HERO (static: meaningful without JS) -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="contours" aria-hidden="true">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M-20 420c90-60 160-40 230-90s110-150 230-150 190 110 380 60"/><path d="M-20 460c100-60 180-30 250-80s120-140 230-140 190 120 360 80"/><path d="M-20 500c110-50 200-20 270-70s130-120 230-120 200 120 340 100"/><path d="M-20 540c120-40 210-10 290-60s140-100 230-100 210 110 320 110"/><path d="M520 60c50-30 120-20 150 20s20 90-40 100-150-10-150-60 10-40 40-60Z"/><path d="M545 80c30-18 80-12 100 12s10 55-25 60-95-5-95-35 0-25 20-37Z"/><path d="M90 120c40-50 120-60 160-20s10 100-60 110-130-40-100-90Z"/></svg>
         </div>
-        <img class="screen" src="/assets/screens/home-360.webp" srcset="/assets/screens/home-360.webp 360w, /assets/screens/home-720.webp 720w" sizes="260px" width="402" height="874"
-          alt="Beginner home screen greeting “Hi, Zoey”, with a Wildlife Safety Guide card, a prompt to tap the camera to record what you saw, a recent observation, and a labelled bottom bar: Home, Explore, camera, Saved, Profile." />
+        <div class="container hero__grid">
+          <div>
+            <p class="hero__kicker accent">Spotted a wild animal?</p>
+            <h1 id="hero-title">WildWonder</h1>
+            <p class="hero__tagline">Notice more. Disturb less.</p>
+            <p class="hero__lead">A mobile app that helps hikers safely document wildlife encounters, receive tentative identification, protect sensitive locations, and contribute useful observations to wildlife research.</p>
+            <div class="cluster hero__actions">
+              <a class="btn" href="#how">How it works</a>
+              <a class="btn btn--secondary" href="./process/">See the process</a>
+            </div>
+            <ul class="hero__pillars" aria-label="Pillars">
+              <li>Safe</li><li>Identify</li><li>Protect</li><li>Contribute</li>
+            </ul>
+          </div>
+          <div class="hero__visual">
+            <span class="hero__blob" aria-hidden="true"></span>
+            <span class="hero__sun" aria-hidden="true"></span>
+            <div class="phone phone--front">
+              <div class="phone__screen">
+                <img src="/assets/screens/home-720.webp" srcset="/assets/screens/home-360.webp 360w, /assets/screens/home-720.webp 720w" sizes="300px" width="402" height="874" fetchpriority="high"
+                  alt="Beginner home screen greeting “Hi, Zoey”, with a Wildlife Safety Guide card, a prompt to tap the camera to record what you saw, a recent observation, and a labelled bottom bar: Home, Explore, camera, Saved, Profile." />
+              </div>
+            </div>
+            <div class="phone phone--back">
+              <div class="phone__screen">
+                <img src="/assets/screens/keep-distance-720.webp" srcset="/assets/screens/keep-distance-360.webp 360w, /assets/screens/keep-distance-720.webp 720w" sizes="230px" width="402" height="874"
+                  alt="“Keep your distance” warning screen with a distance gauge, shown before the camera opens, with Record Later and Continue buttons." />
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="section container" id="why" aria-labelledby="why-title">
-        <h2 id="why-title">Why WildWonder</h2>
-        <p class="section-intro">Interest in nature is high. Our research found six problems between a trail encounter and safe, useful open-science data.</p>
-        <ul class="grid" data-render="stats"></ul>
-        <p class="muted">Figures from our research deck; each still needs a cited source.</p>
-        <ul class="grid" data-render="problems"></ul>
+      <!-- PROBLEM (why) -->
+      <section class="section section--tint" id="why" aria-labelledby="why-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Why</p>
+            <h2 id="why-title">People love meeting wildlife. They’re not sure how to do it safely — or whether it counts.</h2>
+            <p>Interest in nature is high. Our research found six gaps between a trail encounter and useful, safe open-science data.</p>
+          </header>
+          <ul class="stats" role="list" data-render="stats"></ul>
+          <p class="stats-note">Figures from our research deck; each still needs a cited source before launch.</p>
+          <div class="problem-groups" data-render="problems"></div>
+        </div>
       </section>
-      <section class="section container" id="who" aria-labelledby="who-title">
-        <h2 id="who-title">Who it’s for</h2>
-        <p class="section-intro">Start as a beginner. Earn Advanced Access with a skills check. Become an approved reviewer after extra training.</p>
-        <ul class="grid" data-render="roles"></ul>
+
+      <!-- WHO IT'S FOR -->
+      <section class="section" id="who" aria-labelledby="who-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Who it’s for</p>
+            <h2 id="who-title">Three paths, one app.</h2>
+            <p>Start as a beginner. Earn Advanced Access with a skills check. Become an approved reviewer after extra training.</p>
+          </header>
+          <ul class="roles" role="list" data-render="roles"></ul>
+        </div>
       </section>
-      <section class="section container" id="pillars" aria-labelledby="pillars-title">
-        <h2 id="pillars-title">Safe · Identify · Protect · Contribute</h2>
-        <p class="section-intro">Check safety, record the encounter, submit evidence, receive review and feedback.</p>
-        <ul class="grid" data-render="pillars"></ul>
+
+      <!-- PILLARS -->
+      <section class="section section--dark" id="pillars" aria-labelledby="pillars-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Pillars</p>
+            <h2 id="pillars-title">Safe · Identify · Protect · Contribute</h2>
+            <p>Check safety, record the encounter, submit evidence, receive review and feedback.</p>
+          </header>
+          <ul class="pillars" role="list" data-render="pillars"></ul>
+        </div>
       </section>
-      <section class="section container" id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <p class="section-intro">The key path for Beginner Mode, screen by screen from our final Figma mockup.</p>
-        <ol class="steps" data-render="steps"></ol>
-        <h3>Other paths through the app</h3>
-        <ul class="grid" data-render="videos"></ul>
+
+      <!-- HOW IT WORKS -->
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">From “what is that?” to a protected, reviewable record.</h2>
+            <p>The key path for Beginner Mode, screen by screen from our final Figma mockup.</p>
+          </header>
+          <div class="walkthrough" data-render="walkthrough"></div>
+
+          <div class="video-slots">
+            <header class="video-slots__head">
+              <h3>More paths through the app</h3>
+            </header>
+            <ul role="list" data-render="video-slots"></ul>
+          </div>
+        </div>
       </section>
-      <section class="section container" id="features" aria-labelledby="features-title">
-        <h2 id="features-title">Features</h2>
-        <p class="section-intro">Ways out of a stressful moment: record later, use notes, keep it unknown, hide the location.</p>
-        <ul class="feature-list" data-render="features"></ul>
+
+      <!-- FEATURES -->
+      <section class="section section--tint" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Designed for the moment you’re unsure.</h2>
+            <p>Record later, use notes, keep it unknown, hide the location — built-in ways out of a stressful moment.</p>
+          </header>
+          <ul class="features" role="list" data-render="features"></ul>
+        </div>
       </section>
-      <section class="section container" id="open-science" aria-labelledby="open-science-title">
-        <h2 id="open-science-title">The open-science loop</h2>
-        <p class="section-intro">How a single observation travels from the trail to research, and back to the hiker.</p>
-        <ol class="grid" data-render="loop"></ol>
+
+      <!-- OPEN-SCIENCE LOOP -->
+      <section class="section section--dark" id="open-science" aria-labelledby="loop-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Open science</p>
+            <h2 id="loop-title">Your record, checked, protected and put to work.</h2>
+            <p>How a single observation travels from the trail to research — and back to you.</p>
+          </header>
+          <div class="loop" data-render="loop"></div>
+        </div>
       </section>
-      <section class="section container" id="testing" aria-labelledby="testing-title">
-        <h2 id="testing-title">What testing changed</h2>
-        <p class="section-intro">We ran think-aloud tests with three participants on their own phones, then changed the design.</p>
-        <ul class="grid" data-render="changes"></ul>
-        <p><a href="process/#testing">Read the full testing write-up →</a></p>
+
+      <!-- TESTING → CHANGES -->
+      <section class="section" id="testing" aria-labelledby="testing-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">We listened</p>
+            <h2 id="testing-title">Three testers, real changes.</h2>
+            <p>We ran think-aloud tests with three participants on their own phones, then changed the design.</p>
+          </header>
+          <ul class="changes" role="list" data-render="changes"></ul>
+          <p style="margin-top:2rem"><a class="text-link" href="./process/#testing">Read the full testing write-up →</a></p>
+        </div>
       </section>
+
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>WildWonder · Team Qing · IAT 334 · D101 — Yilin Gao, Jingran Qian, Cecilia Liu, Qing Liang.</p>
-        <p>Student concept project — WildWonder is not a released app. App screens designed by Team Qing in Figma. <a href="process/#references">Sources &amp; credits</a></p>
-      </div>
-    </footer>
-
-    <a class="figma-link" href="https://www.figma.com/design/zFOj3MnD7bGpXd4NIabVA0/IAT-334?node-id=102-222" target="_blank" rel="noopener">
-      <svg viewBox="0 0 38 57" aria-hidden="true" focusable="false"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
-      <span>Prototype<span class="visually-hidden"> (opens our Figma file in a new tab)</span></span>
-    </a>
+    <footer class="site-footer"></footer>
   </body>
 </html>
