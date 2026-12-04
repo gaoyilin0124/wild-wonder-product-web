@@ -12,7 +12,6 @@ export function initCta(root = document) {
         return;
       }
       status.textContent = site.cta.comingSoon;
-      btn.setAttribute('aria-expanded', 'true');
     });
   });
 }

@@ -786,3 +786,9 @@
   white-space: nowrap;
   box-shadow: var(--shadow-1);
 }
+
+/* AA: grey-600 on green-100 is 4.44:1 — darken secondary text on tint sections */
+.section--tint .section-head p,
+.section--tint .stats-note {
+  color: #4f4f4f;
+}

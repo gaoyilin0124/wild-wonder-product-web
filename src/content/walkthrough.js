@@ -122,7 +122,7 @@ export const screens = [
   // reviewer
   { file: 'review-queue', node: '1575:12770', flow: 'reviewer', rightsCleared: false,
     title: 'Beginner’s Record queue',
-    alt: 'Reviewer queue “Beginner’s Record — 12 pending review”, a list of submitted records from different users, each with a photo, species, evidence counts and a Check button.' },
+    alt: 'Reviewer queue “Beginner’s Record — 12 pending review”, a list of submitted records from different users, each with a user avatar, species, evidence counts and a Check button.' },
   { file: 'record-review', node: '1508:9493', flow: 'reviewer', rightsCleared: false,
     title: 'Evidence and review',
     alt: 'Reviewer record detail for a Rhinoceros observation with behaviour, number, location and date, an Evidence and Review list (pictures 3, record 1) marked Clear or Unclear, and the observer’s notes.' },

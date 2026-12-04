@@ -173,8 +173,7 @@ function renderStyleGuide() {
       <div class="cluster">
         <span class="chip" style="--chip-bg:var(--chip-4)">Reviewed</span>
         <span class="chip" style="--chip-bg:var(--chip-8)">Uncertain</span>
-        <span class="chip" style="--chip-bg:var(--chip-2)">Submitted</span>
-        <span class="chip" style="--chip-bg:var(--chip-1)">In review</span>
+        <span class="chip" style="--chip-bg:var(--chip-1)">Submitted</span>
       </div>
       ${tbd('style guide slides — components (837:1578), type (837:1654), colour (837:1511)')}
     </div>

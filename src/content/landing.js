@@ -66,7 +66,7 @@ export const features = [
     text: 'Hide the accurate location before sharing. The public sees an approximate area; precise sharing stays off.',
     microcopy: 'Approximate area – precise sharing OFF' },
   { id: 'feedback', title: 'Review & learning feedback', screen: 'review-more-info',
-    text: 'Approved reviewers confirm the ID or ask for more — and explain why, so the next observation is better.',
+    text: 'Approved reviewers confirm the ID or ask for more evidence, with written feedback on the record.',
     microcopy: 'Only use evidence you already have. Do not return to the place.' },
   { id: 'offline', title: 'Offline advanced mode', screen: 'offline-download',
     text: 'After a skills check, Advanced Access can download maps and research protocols for trails without signal.',

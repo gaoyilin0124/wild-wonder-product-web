@@ -112,8 +112,8 @@ export const featureMatrix = {
 export const wireflow = [
   { label: 'Home “Hi, Zoey”', screen: 'home' },
   { label: 'Keep your distance', screen: 'keep-distance', branch: 'Record Later' },
-  { label: 'What did you see? 1/5', screen: 'evidence-method', branch: 'Allow camera? → Don’t allow' },
-  { label: 'Keep this moment? 2/5', screen: 'keep-moment', branch: 'Use notes instead → Describe' },
+  { label: 'What did you see? 1/5', screen: 'evidence-method', branch: 'Use notes instead → Describe' },
+  { label: 'Keep this moment? 2/5', screen: 'keep-moment', branch: 'Retake from here' },
   { label: 'Looking for suggestion 3/5', screen: 'id-loading', branch: 'Cancel identification' },
   { label: 'What might this be?', screen: 'id-suggestion', branch: 'Keep Unknown' },
   { label: 'Edit observation 4/5', screen: 'edit-observation', branch: 'Hide Accurate Location' },

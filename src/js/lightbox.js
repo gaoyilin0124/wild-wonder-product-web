@@ -42,7 +42,7 @@ export function initLightbox(galleryRoot, opts = {}) {
     slot.innerHTML = phone(s.file, { width: 300, eager: true });
     title.textContent = s.title;
     const rights = opts.showRights && !s.rightsCleared ? ' · contains third-party photo — rights not cleared' : '';
-    meta.innerHTML = `${index + 1} of ${files.length} · Figma node ${esc(s.node)}${esc(rights)}`;
+    meta.innerHTML = `${esc(s.title)} — ${index + 1} of ${files.length} · Figma node ${esc(s.node)}${esc(rights)}`;
   };
 
   triggers.forEach((btn, i) =>
