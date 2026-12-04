@@ -126,7 +126,7 @@ export const testing = {
   ],
   findings: [
     { mode: 'Beginner', rows: [
-      ['Safety reminder appears after tapping camera and interrupts the expected action', 'Experience', 'Users confused or skip reminder', 'Rename to “Start Safe Observation”, larger safe-distance graphic, clear “Continue to Camera”'],
+      ['Safety reminder appears after tapping camera and interrupts the expected action', 'Experience', 'Users confused or skip reminder', 'Larger safe-distance graphic'],
       ['Safe-distance illustration too small', 'Goal', 'Can’t judge if at a safe distance', 'Camera-based distance estimate with explicit uncertainty (not a safety guarantee)'],
       ['“Record Later” doesn’t say if progress is saved', 'Usability', 'Fear of losing the observation / restarting', 'Draft-saving feature'],
       ['Submission too long during a hike', 'Efficiency', 'Too much editing outdoors', 'Save essentials first, optional details later'],
@@ -139,7 +139,6 @@ export const testing = {
     ] },
     { mode: 'Reviewer', rows: [
       ['Review list cluttered', 'Design', 'Hard to scan, stressful', 'Simpler cards, highlight key info, more spacing'],
-      ['“Additional evidence required” sends without explanation', 'Goal', 'Observers don’t know what to add', 'Options “More photos” / “More detailed notes” + required explanation'],
     ] },
   ],
   futurePlan: [
@@ -152,10 +151,6 @@ export const testing = {
 // user-testing.md "Changes made".
 // after = final screen file, or null + afterTbd when the final frame is unconfirmed.
 export const iterations = [
-  { title: '“Leave this observation?” draft dialog',
-    why: 'Back from the evidence screen didn’t say whether a draft was saved.',
-    change: 'Dialog: Save Draft / Leave Without Saving / Cancel.',
-    after: null, afterTbd: 'confirm which final frame shows the dialog' },
   { title: 'Labelled bottom navigation',
     why: 'Participant 1 had to tap icon-only tabs one by one.',
     change: 'Home · Explore · camera · Saved · Profile, with text labels.',

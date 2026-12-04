@@ -80,6 +80,5 @@ export const testingChanges = [
     before: null, after: 'advanced-home' },
   { participant: 'Participant 3',
     quote: 'If I’m hiking, I might not be able to stop and keep editing. Maybe it can be saved in the draft.',
-    change: 'Back from evidence asks “Leave this observation?” — Save Draft / Leave Without Saving / Cancel.',
-    before: null, after: null, afterTbd: 'final frame showing “Leave this observation?”' },
+    change: null, before: null, after: null },
 ];
